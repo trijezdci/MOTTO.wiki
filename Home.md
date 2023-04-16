@@ -20,7 +20,7 @@ The M2C compiler shall support the classic Modula-2 language described in the th
 
 The grammar of the compiler is in the project repository
 
-https://github.com/m2sf/m2sharp/blob/master/m2c-grammar.gll
+https://github.com/trijezdci/m2c/blob/master/m2c-grammar.gll
 
 For a graphical representation of the grammar, see section [Syntax Diagrams](https://github.com/m2sf/m2c/wiki/Syntax-Diagrams).
 
