@@ -33,9 +33,30 @@ C does not have constants. Instead macros are widely used as constants. Modula-2
 
 **Examples**
 
-A non-local non-exported Modula-2 constant `FooBar` is mapped to C Macro `FOO_BAR`.
+* A non-local non-exported Modula-2 constant `FooBar` is mapped to C Macro `FOO_BAR`.
+* A Modula-2 constant `BazBam` exported by module `FooBar` is mapped to C Macro `FOO_BAR__BAZ_BAM`.
+* A local Modula-2 constant `BazBam` in procedure `FooBar` is mapped to C Macro `BAZ_BAM_0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
 
-A Modula-2 constant `BazBam` exported by module `FooBar` is mapped to C Macro `FOO_BAR__BAZ_BAM`.
+### Enumerated Value Identifiers
 
-A local Modula-2 constant `BazBam` in Procedure `FooBar` is mapped to C Macro `BAZ_BAM_0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
+To do
 
+### Type Identifiers
+
+To do
+
+### Variable Identifiers
+
+To do
+
+### Function Identifiers
+
+To do
+
+### Procedure Identifiers
+
+To do
+
+### Identifiers whose Mapping coincides with Reserved Words of C
+
+To do
