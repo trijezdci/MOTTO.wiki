@@ -71,14 +71,20 @@ To do
 
 ### Function Identifiers
 
-To do
+To obtain the C representation of a function identifier, the identifier is converted to `snake_case`.
+
+**Examples**
+
+* A non-local non-exported Modula-2 function identifier `fooBar` is mapped to `foo_bar`.
+* A Modula-2 function identifier `BazBam` exported by module `FooBar` is mapped to `foo_bar__baz_bam`.
+* A local Modula-2 function identifier `BazBam` in procedure `FooBar` is mapped to `baz_bam_0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
 
 
 ### Procedure Identifiers
 
 The C representations of all Modula-2 procedure identifiers are marked with the procedure prefix `void_`.
 
-To obtain the C representation of a type identifier, the identifier is converted to `snake_case` and the procedure prefix is prepended.
+To obtain the C representation of a procedure identifier, the identifier is converted to `snake_case` and the procedure prefix is prepended.
 
 **Examples**
 
