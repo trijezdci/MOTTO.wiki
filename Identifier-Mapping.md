@@ -37,7 +37,7 @@ To obtain the C representation of the fully qualified identifier, the derived lo
 
 ### Constant Identifiers
 
-Modula-2 constant identifiers are converted to `MACRO_CASE`.
+To obtain the C representation of a Modula-2 constant identifier, the identifier is converted to `MACRO_CASE`.
 
 **Examples**
 
@@ -101,7 +101,7 @@ To obtain the C representation of a procedure identifier, the identifier is conv
 
 ### Identifiers whose Mapping coincides with Reserved Words of C
 
-Where the C representation of a Modula-2 identifier coincides with a reserved word of C, its first letter is capitalised.
+Where the final C representation of a Modula-2 identifier coincides with a reserved word of C, its first letter is capitalised.
 
 **Example**
 
