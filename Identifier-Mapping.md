@@ -53,7 +53,7 @@ To do
 
 ### Type Identifiers
 
-The C representations of all Modula-2 type identifiers are marked with a type suffix, composed of a lowline `_` followed by lowercase letter `t`.
+The C representations of all Modula-2 type identifiers are marked with the type suffix `_t`.
 
 To obtain the C representation of a type identifier, the identifier is converted to `snake_case` and the type suffix is appended.
 
@@ -61,7 +61,7 @@ To obtain the C representation of a type identifier, the identifier is converted
 
 * A non-local non-exported Modula-2 type identifier `FooBar` is mapped to `foo_bar_t`.
 * A Modula-2 type identifier `BazBam` exported by module `FooBar` is mapped to `foo_bar__baz_bam_t`.
-* A local Modula-2 type identifier `BazBam` in procedure `FooBar` is mapped to `foo_bar__baz_bam_t_0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
+* A local Modula-2 type identifier `BazBam` in procedure `FooBar` is mapped to `baz_bam_t_0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
 
 
 ### Variable Identifiers
@@ -76,7 +76,15 @@ To do
 
 ### Procedure Identifiers
 
-To do
+The C representations of all Modula-2 procedure identifiers are marked with the procedure prefix `void_`.
+
+To obtain the C representation of a type identifier, the identifier is converted to `snake_case` and the procedure prefix is prepended.
+
+**Examples**
+
+* A non-local non-exported Modula-2 procedure identifier `FooBar` is mapped to `void_foo_bar`.
+* A Modula-2 procedure identifier `BazBam` exported by module `FooBar` is mapped to `foo_bar__void_baz_bam`.
+* A local Modula-2 procedure identifier `BazBam` in procedure `FooBar` is mapped to `void_baz_bam_0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
 
 
 ### Identifiers whose Mapping coincides with Reserved Words of C
