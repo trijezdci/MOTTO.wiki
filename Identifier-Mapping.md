@@ -1,6 +1,6 @@
 ## Mapping Identifiers from Modula-2 to C
 
-All Modula-2 identifiers are converted to a C representation in `snake_case` or `MACRO_CASE`, depending on the object they represent. In order to convert a Modula-2 identifier to its C representation, it is first split at word boundaries, the components are then converted to all-lowercase or all-uppercase, and are then rejoined by inserting a lowline character `_` between any two components. Certain types of identifiers are additionally prefixed or suffixed or both.
+All Modula-2 identifiers are converted to a C representation in `snake_case` or `MACRO_CASE`, depending on the object they represent. In order to convert a Modula-2 identifier to its C representation, it is first split at word boundaries, the components are then converted to all-lowercase or all-uppercase, and are then rejoined by inserting a lowline `_` between any two components. Certain types of identifiers are additionally prefixed or suffixed or both.
 
 
 ### Word Boundaries
