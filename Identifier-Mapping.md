@@ -116,3 +116,14 @@ Where the final C representation of a Modula-2 identifier coincides with a reser
 **Example**
 
 * A local Modula-2 variable `switch` is mapped to `Switch`.
+
+
+### Naming Convention ###
+
+This mapping scheme was designed with the common Modula-2 naming convention in mind, under which:
+
+* Module, type and procedure identifiers are in `TitleCase`,
+* Math constant, variable and function identifiers are in `camelCase`,
+* Other constant identifiers are consistently either in `camelCase` or `TitleCase`.
+
+However, the scheme should also work when using other naming conventions.
