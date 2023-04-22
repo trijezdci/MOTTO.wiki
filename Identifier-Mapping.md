@@ -48,7 +48,15 @@ To obtain the C representation of a Modula-2 constant identifier, the identifier
 
 ### Enumerated Value Identifiers
 
-To do
+The C representations of all Modula-2 enumerated value identifiers are qualified with an enumeration prefix, derived from the type identifier of their respective enumeration type converted to `MACRO_CASE`.
+
+To obtain the C representation of a Modula-2 enumerated value identifier, the identifier is converted to `MACRO_CASE` and the enumeration prefix is prepended while a lowline `_` is inserted between them.
+
+**Examples**
+
+* A non-local non-exported Modula-2 enumeration value `Red` of enumeration type `Color` is mapped to `COLOR_RED`.
+* Modula-2 enumeration value `Red` of enumeration type `Color` exported by module `Graphics` is mapped to `GRAPHICS__COLOR_RED`.
+* A local Modula-2 enumeration value `Red` of enumeration type `Color` is mapped to `COLOR_RED_0XXXXX` where `XXXXX` is the base-36 hash value of `Color`.
 
 
 ### Type Identifiers
