@@ -1,6 +1,7 @@
 ## Mapping Identifiers from Modula-2 to C
 
-All Modula-2 identifiers are converted to a C representation in `snake_case` or `MACRO_CASE`, depending on the object they represent.
+All Modula-2 identifiers are converted to a C representation in `snake_case` or `MACRO_CASE`, depending on the object they represent. In order to convert a Modula-2 identifier to its C representation, it is first split at word boundaries, the components are then converted to all-lowercase or all-uppercase, and are then rejoined by inserting a lowline character `_` between any two components. Certain types of identifiers are additionally prefixed or suffixed or both.
+
 
 ### Word Boundaries
 
@@ -15,17 +16,19 @@ sets the word boundary before the capital letter;
 
 (4) where lowlines are enabled and used, any lowline sets the word boundary at the lowline.
 
-### Conversion Procedure
 
-In order to convert a Modula-2 identifier to its C representation, it is first split at word boundaries, the components are then converted to all-lowercase or all-uppercase, depending on the object the identifier represents, and they are then rejoined by inserting a lowline character `_` between any two components.
-
-
-### Module Identifiers
+### Module Prefixes
 
 Module Identifiers do not have any equivalent in C. However, exported identifiers are prepended with a module prefix followed by two lowline characters `__`. The module prefix is derived from the module identifier of the exporting module.
 
 * To derive the module prefix for C macro identifiers, the module identifier is converted to `MACRO_CASE`.
 * To derive the module prefix for all other C identifiers, the module identifier is converted to `snake_case`.
+
+
+### Local Suffixes
+
+To do
+
 
 ### Constant Identifiers
 
@@ -37,25 +40,31 @@ C does not have constants. Instead macros are widely used as constants. Modula-2
 * A Modula-2 constant `BazBam` exported by module `FooBar` is mapped to C Macro `FOO_BAR__BAZ_BAM`.
 * A local Modula-2 constant `BazBam` in procedure `FooBar` is mapped to C Macro `BAZ_BAM_0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
 
+
 ### Enumerated Value Identifiers
 
 To do
+
 
 ### Type Identifiers
 
 To do
 
+
 ### Variable Identifiers
 
 To do
+
 
 ### Function Identifiers
 
 To do
 
+
 ### Procedure Identifiers
 
 To do
+
 
 ### Identifiers whose Mapping coincides with Reserved Words of C
 
