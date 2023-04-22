@@ -30,7 +30,7 @@ To obtain the C representation of the fully qualified identifier, the derived mo
 
 ### Local Suffixes
 
-With the exception of local variable identifiers, the C representation of all other local identifiers are qualified with a local suffix, derived from the base-36 representation of a hash value computed from the identifier of the surrounding function or procedure.
+With the exception of local variable identifiers, the C representation of all other local identifiers are qualified with a local suffix, derived from the base-36 representation of a hash value computed from the identifier of the surrounding function, procedure or local module.
 
 To obtain the C representation of the fully qualified identifier, the derived local suffix is appended to the C representation of the unqualified identifier while a lowline followed by digit zero `_0` is inserted between them.
 
@@ -106,8 +106,3 @@ Where the final C representation of a Modula-2 identifier coincides with a reser
 **Example**
 
 * A local Modula-2 variable `switch` is mapped to `Switch`.
-
-
-### Limitations
-
-This mapping scheme does not cover the use of local modules.
