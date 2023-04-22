@@ -37,7 +37,7 @@ To obtain the C representation of the fully qualified identifier, the derived lo
 
 ### Constant Identifiers
 
-C does not have constants. Instead macros are widely used as constants. Modula-2 constant identifiers are therefore converted to `MACRO_CASE`.
+Modula-2 constant identifiers are converted to `MACRO_CASE`.
 
 **Examples**
 
@@ -53,7 +53,15 @@ To do
 
 ### Type Identifiers
 
-To do
+The C representations of all Modula-2 type identifiers are marked with a type suffix, composed of a lowline `_` followed by lowercase letter `t`.
+
+To obtain the C representation of a type identifier, the identifier is converted to `snake_case` and the type suffix is appended.
+
+**Examples**
+
+* A non-local non-exported Modula-2 type identifier `FooBar` is mapped to `foo_bar_t`.
+* A Modula-2 type identifier `BazBam` exported by module `FooBar` is mapped to `foo_bar__baz_bam_t`.
+* A local Modula-2 type identifier `BazBam` in procedure `FooBar` is mapped to `foo_bar__baz_bam_t_0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
 
 
 ### Variable Identifiers
