@@ -20,10 +20,12 @@ sets the word boundary before the capital letter;
 
 ### Module Prefixes
 
-Module Identifiers do not have any equivalent in C. However, exported identifiers are prepended with a module prefix followed by two lowline characters `__`. The module prefix is derived from the module identifier of the exporting module.
+The C representations of all exported and all imported Modula-2 identifiers are prepended with a module prefix, derived from the module identifier of the module that exports the identifier.
 
 * To derive the module prefix for C macro identifiers, the module identifier is converted to `MACRO_CASE`.
 * To derive the module prefix for all other C identifiers, the module identifier is converted to `snake_case`.
+
+The converted module identifier is then prepended to the C representation of the identifier by inserting two lowlines `__` between them.
 
 
 ### Local Suffixes
