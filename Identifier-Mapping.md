@@ -106,3 +106,8 @@ Where the final C representation of a Modula-2 identifier coincides with a reser
 **Example**
 
 * A local Modula-2 variable `switch` is mapped to `Switch`.
+
+
+### Limitations
+
+This mapping scheme does not cover the use of local modules.
