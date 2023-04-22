@@ -89,4 +89,8 @@ To obtain the C representation of a type identifier, the identifier is converted
 
 ### Identifiers whose Mapping coincides with Reserved Words of C
 
-To do
+Where the C representation of a Modula-2 identifier coincides with a reserved word of C, its first letter is capitalised.
+
+**Example**
+
+* A local Modula-2 variable `switch` is mapped to `Switch`.
