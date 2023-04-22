@@ -54,9 +54,11 @@ To obtain the C representation of a Modula-2 enumerated value identifier, the id
 
 **Examples**
 
-* A non-local non-exported Modula-2 enumeration value `Red` of enumeration type `Color` is mapped to `COLOR_RED`.
-* Modula-2 enumeration value `Red` of enumeration type `Color` exported by module `Graphics` is mapped to `GRAPHICS__COLOR_RED`.
-* A local Modula-2 enumeration value `Red` of enumeration type `Color` is mapped to `COLOR_RED_0XXXXX` where `XXXXX` is the base-36 hash value of `Color`.
+Given the enumeration type declaration `TYPE Color = ( Red, Green, Blue );` 
+
+* If type `Color` is non-local and non-exported, `Red` is mapped to `COLOR_RED`.
+* If type `Color` is exported by module `Graphics`, `Red` is mapped to `GRAPHICS__COLOR_RED`.
+* If type `Color` is declared local in procedure `Draw`, `Red` is mapped to COLOR_RED_0XXXXX` where `XXXXX` is the base-36 hash value of `Draw`.
 
 
 ### Type Identifiers
