@@ -8,6 +8,7 @@ All Modula-2 identifiers are converted to a C representation in `snake_case` or 
 Word boundaries in the Modula-2 identifier are determined as follows:
 
 (1) a sequence of lowercase letters and digits preceding a capital letter, or
+
 (2) a sequence of capital letters and digits preceding a sequence of a capital letter followed by lowercase letters and digits
 
 sets the word boundary before the capital letter;
