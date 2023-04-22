@@ -20,17 +20,19 @@ sets the word boundary before the capital letter;
 
 ### Module Prefixes
 
-The C representations of all exported and all imported Modula-2 identifiers are prepended with a module prefix, derived from the module identifier of the module that exports the identifier.
+The C representations of all exported and all imported Modula-2 identifiers are qualified with a module prefix, derived from the module identifier of the module that exports the identifier.
 
 * To derive the module prefix for C macro identifiers, the module identifier is converted to `MACRO_CASE`.
 * To derive the module prefix for all other C identifiers, the module identifier is converted to `snake_case`.
 
-The converted module identifier is then prepended to the C representation of the identifier by inserting two lowlines `__` between them.
+To obtain the C representation of the fully qualified identifier, the derived module prefix is prepended to the C representation of the unqualified identifier while two lowlines `__` are inserted between them.
 
 
 ### Local Suffixes
 
-To do
+With the exception of local variable identifiers, the C representation of all other local identifiers are qualified with a local suffix, derived from the base-36 representation of a hash value computed from the identifier of the surrounding function or procedure.
+
+To obtain the C representation of the fully qualified identifier, the derived local suffix is appended to the C representation of the unqualified identifier while a lowline followed by digit zero `_0` is inserted between them.
 
 
 ### Constant Identifiers
