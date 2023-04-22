@@ -66,18 +66,24 @@ To obtain the C representation of a type identifier, the identifier is converted
 
 ### Variable Identifiers
 
-To do
+To obtain the C representation of a Modula-2 variable identifier, the identifier is converted to `snake_case`.
+
+**Examples**
+
+* A non-local non-exported Modula-2 variable identifier `fooBar` is mapped to `foo_bar`.
+* A Modula-2 variable identifier `bazBam` exported by module `FooBar` is mapped to `foo_bar__baz_bam`.
+* A local Modula-2 variable identifier `bazBam` in procedure `FooBar` is mapped to `baz_bam` without local suffix.
 
 
 ### Function Identifiers
 
-To obtain the C representation of a function identifier, the identifier is converted to `snake_case`.
+To obtain the C representation of a Modula-2 function identifier, the identifier is converted to `snake_case`.
 
 **Examples**
 
 * A non-local non-exported Modula-2 function identifier `fooBar` is mapped to `foo_bar`.
-* A Modula-2 function identifier `BazBam` exported by module `FooBar` is mapped to `foo_bar__baz_bam`.
-* A local Modula-2 function identifier `BazBam` in procedure `FooBar` is mapped to `baz_bam_0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
+* A Modula-2 function identifier `bazBam` exported by module `FooBar` is mapped to `foo_bar__baz_bam`.
+* A local Modula-2 function identifier `bazBam` in procedure `FooBar` is mapped to `baz_bam_0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
 
 
 ### Procedure Identifiers
