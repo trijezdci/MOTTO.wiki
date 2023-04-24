@@ -3,14 +3,14 @@ Welcome to the Wiki of the M2C Modula-2 Compiler & Translator Project
 
 ### Objective ###
 
-The objective of this project is to develop a highly portable, reliable, readable and maintainable multi-dialect Modula-2 to C translator and via-C compiler that is feature compatible with the [M2J](https://github.com/m2sf/m2j) and [M2Sharp](https://github.com/m2sf/m2sharp) translators/compilers.
+The objective of this project is to develop a highly portable, reliable, readable and maintainable multi-dialect Modula-2 to C translator and via-C compiler that generates authentic and readable C source code.
 
 ### Purpose ###
 
 The purpose of the M2C compiler is to provide a means:
 
 * to compile and run program examples from early Modula-2 books (PIM3/PIM4), in particular works by Wirth.
-* to develop, build and bootstrap a portable compiler for Modula-2 Revision 2010 written in a subset of M2 R10.
+* to cross-compile, bootstrap and deploy [M2BSK](https://github.com/m2sf/m2bsk), a Modula-2 hosted compiler for the [BSK subset of Modula-2 R10](https://github.com/m2sf/PDFs/blob/master/M2BSK%20Language%20Description.pdf).
 
 ### Dialects ###
 
