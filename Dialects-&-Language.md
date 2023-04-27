@@ -88,7 +88,8 @@ Outdated and unsafe PIM language features are omitted in the extended dialect:
 ### Changes ###
 Some changes relative to PIM3 and PIM4 apply:
 * the set difference operator is `\` instead of `-`
-* Opaque type definitions are marked by reserved word `OPAQUE`
+* opaque type definitions are marked by reserved word `OPAQUE`
+* all arrays are zero-index based, the lowest index is always 0
 * the `|` symbol within `CASE` statements is a branch prefix, not a separator
 * pseudo-module `SYSTEM` is renamed to `UNSAFE`
 * `INC`, `DEC` and `HALT` need to be imported from module `UNSAFE`
@@ -96,6 +97,14 @@ Some changes relative to PIM3 and PIM4 apply:
 * `ARRAY OF CHAR` values are always terminated by ASCII NUL (same as in PIM4)
 * global variables are always read-only when imported (recommended by PIM)
 * built-in function `TSIZE` has return type `LONGCARD`, its result is given in octets
+
+#### Zero-Index Based Arrays ####
+All arrays are zero-index based. Array declarations do not specify an index range but the number of elements.
+```modula-2
+TYPE Str80 = ARRAY 80 OF CHAR; (* equivalent to ARRAY [0..79] OF CHAR in PIM3/4 dialect mode *)
+```
+In the above example, the lowest index of array type `Str80` is `0` and the highest is `79`. The index type is `LONGCARD`.
+
 
 ### Extensions ###
 In addition to the basic PIM subset, the extended dialect supports a number of language extensions drawn from Oberon and Modula-2 R10 which are described below.
@@ -106,7 +115,6 @@ In addition to the basic PIM subset, the extended dialect supports a number of l
 * increment and decrement statements
 * `CONST` parameters
 * variadic parameters
-* zero-index based arrays
 * extensible record types
 * variable size record types
 * unified conversion function
@@ -178,13 +186,6 @@ BEGIN
   END
 END PrintList;
 ```
-
-#### Zero-Index Based Arrays ####
-All arrays are zero-index based. Array declarations do not specify an index range but the number of elements.
-```modula-2
-TYPE Str80 = ARRAY 80 OF CHAR; (* equivalent to ARRAY [0..79] OF CHAR in PIM3/4 dialect mode *)
-```
-In the above example, the lowest index of array type `Str80` is `0` and the highest is `79`. The index type is `LONGCARD`.
 
 #### Extensible Record Types ####
 In place of variant record types, the extended dialect provides Oberon-style extensible record types.
