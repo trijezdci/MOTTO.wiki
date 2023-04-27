@@ -347,7 +347,7 @@ The size of built-in type `WORD` is implementation defined. In M2C it is defined
 
 #### Source File Types ####
 
-The compiler recognises source files according to their file types.
+M2C recognises source files according to their file types.
 
 Source File            | File Types
 -----------------------|------------------
