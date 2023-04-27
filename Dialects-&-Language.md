@@ -73,7 +73,7 @@ When compiler option `--legacy-export` is used, export directives in definition 
 
 #### Concurrency ####
 
-Alias type `PROC` is not defined. Coroutines are not implemented. 
+Alias type `PROC` is not defined. Coroutines are not implemented. This may or may not be implemented in the future.
 
 
 ## Language Features of the Extended Dialect ##
