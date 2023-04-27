@@ -311,10 +311,10 @@ M2C supports pragma `CNAME` to specify a user supplied translation of a Modula-2
 ```modula-2
 VAR fooBar <*CNAME="foobar"*> : BazType;
 ```
-In the example above, Modula-2 identifier `fooBar` is translated to `foobar` in the generate C source code.
+In the example above, Modula-2 identifier `fooBar` is translated to `foobar` in the generated C source code.
 
 
-**Note** that the pragma delimiters in PIM3/4 mode are `(*$` and `*)` instead of `<*` and `*>`.
+**Note** that pragma delimiters in PIM3/4 mode are `(*$` and `*)` instead of `<*` and `*>`.
 
 
 #### Disabling Sections of Source Code ####
