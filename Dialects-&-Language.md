@@ -142,9 +142,8 @@ In addition to the basic PIM subset, the extended dialect supports a number of l
 * variadic parameters
 * extensible record types
 * indeterminate record types
-* unified conversion function `CONV`
 * explicit typecast function `UNSAFE.CAST`
-* additional builtins `SGN`, `ENTIER`, `PRED`, `SUCC`, `COUNT`, `LENGTH`
+* additional pervasive functions `SGN`, `ENTIER`, `PRED`, `SUCC`, `COUNT` and `LENGTH`
 
 #### Line Comments ####
 In addition to block comments, the extended dialect supports Fortran-style line comments.
