@@ -143,7 +143,7 @@ In addition to the basic PIM subset, the extended dialect supports a number of l
 * extensible record types
 * indeterminate record types
 * explicit typecast function `UNSAFE.CAST`
-* additional pervasive functions `SGN`, `ENTIER`, `PRED`, `SUCC`, `COUNT` and `LENGTH`
+* additional pervasive functions and built-ins
 
 #### Line Comments ####
 In addition to block comments, the extended dialect supports Fortran-style line comments.
@@ -271,14 +271,6 @@ FOR i := 0 TO COUNT(b) - 1 DO
 END;
 
 b^.size := 0; (* compile time error: no such field 'size' *)
-```
-
-#### Unified Conversion Function ####
-
-In place of the inconsistent and confusingly named conversion functions in PIM, the extended dialect provides universal conversion function `CONV` for safe type conversions.
-```modula-2
-i := CONV(INTEGER, r); (* instead of i := TRUNC(r); *)
-r := CONV(REAL, i); (* instead of r := FLOAT(i); *)
 ```
 
 #### Explicit Cast Function ####
