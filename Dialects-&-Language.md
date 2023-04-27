@@ -96,19 +96,12 @@ Some changes relative to PIM3 and PIM4 apply:
 * opaque type definitions are marked by reserved word `OPAQUE`
 * all arrays are zero-index based, the lowest index is always 0
 * the `|` symbol within `CASE` statements is a branch prefix, not a separator
-* pseudo-module `SYSTEM` is renamed to `UNSAFE`
-* pervasive procedure `HALT` needs to be imported from module `UNSAFE`
+* pseudo-module `SYSTEM` has been renamed to `UNSAFE`
 * cardinal types are not subrange types of integer types (same as in PIM3)
 * `ARRAY OF CHAR` values are always terminated by ASCII NUL (same as in PIM4)
 * global variables are always read-only when imported (recommended by PIM)
-* function `SYSTEM.TSIZE` becomes a pervasive function, its return type is `LONGCARD`, its result is given in octets
-* pervasive function `FLOAT` is removed and `VAL` is renamed to `CONV`
-* pervasive function `MIN` and `MAX` are renamed to `TMIN` and `TMAX`
-* pervasive functions `HIGH` and `SIZE` are replaced by `COUNT` and `TSIZE`
-* pervasive function `CAP` is replaced by library function `Char.toUpper()`
-* pervasive function `TRUNC` is replaced by library function `RealMath.trunc()`
-* pervasive procedures `INC` and `DEC` are replaced by postfix `++` and `--`
-* pervasive procedures `INCL` and `EXCL` are renamed to `INSERT` and `REMOVE`
+* various built-in functions and procedures have been moved or renamed or replaced
+
 
 #### Zero-Index Based Arrays ####
 All arrays are zero-index based. Array declarations do not specify an index range but the number of elements.
@@ -117,6 +110,26 @@ TYPE Str80 = ARRAY 80 OF CHAR; (* equivalent to ARRAY [0..79] OF CHAR in PIM3/4 
 ```
 In the above example, the lowest index of array type `Str80` is `0` and the highest is `79`. The index type is `LONGCARD`.
 
+#### Changes in Built-in Functions and Procedures
+
+PIM3/4                      | Ext                                  | Change
+----------------------------|--------------------------------------|-------------
+pervasive function `CAP`    | library function `Char.toUpper()`    | replaced
+pervasive function `FLOAT`  | pervasive function `CONV`            | obsoleted
+pervasive function `HIGH`   | pervasive function `COUNT`           | obsoleted
+pervasive function `MAX`    | pervasive function `TMAX`            | renamed
+pervasive function `MIN`    | pervasive function `TMIN`            | renamed
+pervasive function `TRUNC`  | library function `RealMath.trunc()`  | replaced
+pervasive function `SIZE`   | -                                    | removed
+function `SYSTEM.TSIZE`     | pervasive function `TSIZE`           | moved
+pervasive function `VAL`    | pervasive function `CONV`            | renamed
+pervasive procedure `HALT`  | built-in `UNSAFE.HALT`               | moved
+pervasive procedure `INC`   | postfix increment syntax `++`        | replaced
+pervasive procedure `DEC`   | postfix decrement syntax `--`        | replaced
+pervasive procedure `INCL`  | pervasive procedure `INSERT`         | renamed
+pervasive procedure `EXCL`  | pervasive procedure `REMOVE`         | renamed
+
+The return type of pervasive function `TSIZE` is `LONGCARD`, its result is given in octets
 
 ### Extensions ###
 In addition to the basic PIM subset, the extended dialect supports a number of language extensions drawn from Oberon and Modula-2 R10 which are described below.
