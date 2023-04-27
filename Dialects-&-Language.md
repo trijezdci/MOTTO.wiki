@@ -223,7 +223,7 @@ In the above example, the `CASE` statement is used to test the actual type of a 
 #### Variable Size Record Types ####
 The extended dialect supports a type safe and bounds checked variant of C99-style variable length array members.
 ```modula-2
-TYPE Buffer = VAR RECORD
+TYPE Buffer = POINTER TO RECORD
   (* field declarations may appear here *)
 + (* an indeterminate field appears after + *)
   buffer : ARRAY size OF SomeType (* size is a hidden field of type LONGCARD, initialised at allocation *)
