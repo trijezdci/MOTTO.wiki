@@ -309,11 +309,13 @@ END Flintstones.
 #### Custom Identifier Translation Pragma ####
 M2C supports pragma `CNAME` to specify a user supplied translation of a Modula-2 identifier to a custom C identifier.
 ```modula-2
-(* Modula-2 interface for C library jurassic_flintstones *)
 VAR fooBar <*CNAME="foobar"*> : BazType;
 ```
+In the example above, Modula-2 identifier `fooBar` is translated to `foobar` in the generate C source code.
+
 
 **Note** that the pragma delimiters in PIM3/4 mode are `(*$` and `*)` instead of `<*` and `*>`.
+
 
 #### Disabling Sections of Source Code ####
 
