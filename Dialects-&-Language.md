@@ -226,7 +226,7 @@ The extended dialect supports a type safe and bounds checked variant of C99-styl
 TYPE Buffer = POINTER TO RECORD
   (* field declarations may appear here *)
 + (* an indeterminate field appears after + *)
-  buffer : ARRAY size OF SomeType (* size is a hidden field of type LONGCARD, initialised at allocation *)
+  buffer : ARRAY size OF SomeType (* size is a hidden field of type LONGCARD *)
 END;
 ```
 The example above is equivalent to the following C99 declaration:
