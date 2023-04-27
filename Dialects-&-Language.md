@@ -97,7 +97,7 @@ Some changes relative to PIM3 and PIM4 apply:
 * all arrays are zero-index based, the lowest index is always 0
 * the `|` symbol within `CASE` statements is a branch prefix, not a separator
 * pseudo-module `SYSTEM` is renamed to `UNSAFE`
-* `INC`, `DEC` and `HALT` need to be imported from module `UNSAFE`
+* pervasive procedure `HALT` needs to be imported from module `UNSAFE`
 * cardinal types are not subrange types of integer types (same as in PIM3)
 * `ARRAY OF CHAR` values are always terminated by ASCII NUL (same as in PIM4)
 * global variables are always read-only when imported (recommended by PIM)
@@ -107,6 +107,7 @@ Some changes relative to PIM3 and PIM4 apply:
 * pervasive functions `HIGH` and `SIZE` are replaced by `COUNT` and `TSIZE`
 * pervasive function `CAP` is replaced by library function `Char.toUpper()`
 * pervasive function `TRUNC` is replaced by library function `RealMath.trunc()`
+* pervasive procedures `INC` and `DEC` are replaced by postfix `++` and `--`
 * pervasive procedures `INCL` and `EXCL` are renamed to `INSERT` and `REMOVE`
 
 #### Zero-Index Based Arrays ####
@@ -230,13 +231,12 @@ END bam;
 ```
 In the above example, the `CASE` statement is used to test the actual type of a record of an extensible type. The hidden type tag field of the record is used to determine its actual type at runtime. Only those fields that are present in the actual type are accessible. Addressing such fields outside of the appropriate case branch in a `CASE` statement raises a compile time error. This facility obsoletes Oberon type guard syntax.
 
-#### Variable Size Record Types ####
+#### Indeterminate Record Types ####
 The extended dialect supports a type safe and bounds checked variant of C99-style variable length array members.
 ```modula-2
 TYPE Buffer = POINTER TO RECORD
   (* field declarations may appear here *)
-+ (* an indeterminate field appears after + *)
-  buffer : ARRAY size OF SomeType (* size is a hidden field of type LONGCARD *)
++ buffer (* indeterminate field *) : ARRAY size (* hidden field of type LONGCARD *) OF SomeType
 END;
 ```
 The example above is equivalent to the following C99 declaration:
