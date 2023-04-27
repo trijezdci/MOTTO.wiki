@@ -101,7 +101,13 @@ Some changes relative to PIM3 and PIM4 apply:
 * cardinal types are not subrange types of integer types (same as in PIM3)
 * `ARRAY OF CHAR` values are always terminated by ASCII NUL (same as in PIM4)
 * global variables are always read-only when imported (recommended by PIM)
-* built-in function `TSIZE` has return type `LONGCARD`, its result is given in octets
+* function `SYSTEM.TSIZE` becomes a pervasive function, its return type is `LONGCARD`, its result is given in octets
+* pervasive function `FLOAT` is removed and `VAL` is renamed to `CONV`
+* pervasive function `MIN` and `MAX` are renamed to `TMIN` and `TMAX`
+* pervasive functions `HIGH` and `SIZE` are replaced by `COUNT` and `TSIZE`
+* pervasive function `CAP` is replaced by library function `Char.toUpper()`
+* pervasive function `TRUNC` is replaced by library function `RealMath.trunc()`
+* pervasive procedures `INCL` and `EXCL` are renamed to `INSERT` and `REMOVE`
 
 #### Zero-Index Based Arrays ####
 All arrays are zero-index based. Array declarations do not specify an index range but the number of elements.
