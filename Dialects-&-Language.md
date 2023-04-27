@@ -71,6 +71,11 @@ Module priority syntax is recognised but always ignored.
 #### Legacy Export ####
 When compiler option `--legacy-export` is used, export directives in definition modules are permitted but ignored, allowing compilation of PIM2 sources in PIM3 or PIM4 dialect mode.
 
+#### Concurrency ####
+
+Alias type `PROC` is not defined. Coroutines are not implemented. 
+
+
 ## Language Features of the Extended Dialect ##
 
 ### Omissions ###
