@@ -291,7 +291,7 @@ SHL, SHR, BWNOT, BWAND, BWOR, BWXOR;
 ## Implementation Defined Features Common To All Dialects ##
 
 #### Foreign Function Interface Pragmas ####
-M2C supports foreign function interface pragmas `FFI` to declare a Modula-2 definition module as an interface for a foreign implementation module written in C and `FFIDENT` to map a Modula-2 identifier to a C identifier.
+M2C supports foreign function interface pragmas `FFI` to declare a Modula-2 definition module as an interface for a foreign implementation module written in C and `FFIDENT` to map a Modula-2 identifier to a C library provided identifier.
 ```modula-2
 (* Modula-2 interface for C library jurassic_flintstones *)
 DEFINITION MODULE Flintstones <*FFI="C"*>
