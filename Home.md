@@ -7,7 +7,7 @@ The objective of this project is to develop a highly portable, reliable, readabl
 
 ### Purpose ###
 
-The purpose of the M2C compiler is to provide a means:
+The intended purpose for the M2C compiler is to provide a means:
 
 * to compile and run program examples from early Modula-2 books (PIM3/PIM4), in particular works by Wirth.
 * to cross-compile, bootstrap and deploy [M2BSK](https://github.com/m2sf/m2bsk), a Modula-2 hosted compiler for the [BSK subset of Modula-2 R10](https://github.com/m2sf/PDFs/blob/master/M2BSK%20Language%20Description.pdf).
