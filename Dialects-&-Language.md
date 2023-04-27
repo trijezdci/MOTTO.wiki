@@ -106,6 +106,7 @@ In addition to the basic PIM subset, the extended dialect supports a number of l
 * increment and decrement statements
 * `CONST` parameters
 * variadic parameters
+* zero-index based arrays
 * extensible record types
 * variable size record types
 * unified conversion function
@@ -177,6 +178,13 @@ BEGIN
   END
 END PrintList;
 ```
+
+#### Zero-Index Based Arrays ####
+All arrays are zero-index based in extended dialect mode. Consequently, array declarations specify only the number of elements.
+```modula-2
+TYPE Str80 = ARRAY 80 OF CHAR; (* equivalent to ARRAY [0..79] OF CHAR in PIM3/4 dialect mode *)
+```
+In the above example, the lowest index of array type `Str80` is `0` and the highest is `79`. The index type is `LONGCARD`.
 
 #### Extensible Record Types ####
 In place of variant record types, the extended dialect provides Oberon-style extensible record types.
