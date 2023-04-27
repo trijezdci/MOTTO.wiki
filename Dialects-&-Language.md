@@ -223,10 +223,9 @@ In the above example, the `CASE` statement is used to test the actual type of a 
 The extended dialect supports a type safe and bounds checked variant of C99-style variable length array members.
 ```modula-2
 TYPE Buffer = VAR RECORD
-  size : CARDINAL (* immutable after allocation *)
-  (* other field declarations may appear here *)
-IN (* indeterminate field *)
-  buffer : ARRAY size OF SomeType (* size set at allocation *)
+  (* field declarations may appear here *)
++ (* an indeterminate field appears after + *)
+  buffer : ARRAY size OF SomeType (* size is a hidden field of type LONGCARD, initialised at allocation *)
 END;
 ```
 The example above is equivalent to the following C99 declaration:
@@ -238,19 +237,17 @@ struct buffer_t {
 ```
 However, in C the compiler does not associate the size field with the buffer array and consequently the array is not bounds checked. It is the responsibility of the C programmer to insert any such checks manually.
 
-By contrast, M2C automatically inserts code to calculate the size for the buffer at allocation, write the value into the size field and treat the field as immutable. The buffer array is then automatically bounds checked against the value stored in the size field.
+By contrast, M2C automatically inserts code to calculate the size for the buffer at allocation, write the value into the hidden `size` field. The buffer array is then automatically bounds checked against the value stored in the `size` field. Built-in function `COUNT()` may be used to obtain the value of the size field.
 ```modula-2
 VAR b : Buffer;
 
 NEW(b, 100); (* allocate buffer of size 100 *)
 
-WriteCard(b^.size); (* prints 100 *)
-
-FOR i := 0 TO b^.size - 1 DO
+FOR i := 0 TO COUNT(b) - 1 DO
   b^.buffer[i] := someValue
 END;
 
-b^.size := 0; (* compile time error: attempt to write to an immutable field *)
+b^.size := 0; (* compile time error: no such field 'size' *)
 ```
 
 #### Unified Conversion Function ####
@@ -276,7 +273,7 @@ The extended dialect supports the following additional built-in types:
 ```modula-2
 OCTET, SHORTINT, SHORTCARD, LONGCARD;
 ```
-Further, module `UNSAFE` provides type `BYTE` and constant `BytesPerWord`.
+Module `UNSAFE` further provides type `BYTE` and constant `BytesPerWord`.
 
 #### Additional Built-in Functions ####
 
