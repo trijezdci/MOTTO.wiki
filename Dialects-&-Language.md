@@ -307,7 +307,7 @@ END Flintstones.
 
 #### Disabling Sections of Source Code ####
 
-M2Sharp supports special non-nesting tags `?<` and `>?` to temporarily and safely disable arbitrary sections of source code. The tags must always be used at the first column of a line. The compiler emits a warning for each disabled code section.
+M2C supports special non-nesting tags `?<` and `>?` to temporarily and safely disable arbitrary sections of source code. The tags must always be used at the first column of a line. The compiler emits a warning for each disabled code section.
 ```modula-2
 MODULE Foo;
 ?<
