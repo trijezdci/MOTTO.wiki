@@ -180,7 +180,7 @@ END PrintList;
 ```
 
 #### Zero-Index Based Arrays ####
-All arrays are zero-index based in extended dialect mode. Consequently, array declarations specify only the number of elements.
+All arrays are zero-index based. Array declarations do not specify an index range but the number of elements.
 ```modula-2
 TYPE Str80 = ARRAY 80 OF CHAR; (* equivalent to ARRAY [0..79] OF CHAR in PIM3/4 dialect mode *)
 ```
