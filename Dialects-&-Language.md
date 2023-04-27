@@ -88,7 +88,7 @@ Outdated and unsafe PIM language features are omitted in the extended dialect:
 * no variant records
 * no module priority
 * no local modules
-* no WITH statement
+* no `WITH` statement
 
 ### Changes ###
 Some changes relative to PIM3 and PIM4 apply:
@@ -127,10 +127,10 @@ In addition to the basic PIM subset, the extended dialect supports a number of l
 * `CONST` parameters
 * variadic parameters
 * extensible record types
-* variable size record types
+* indeterminate record types
 * unified conversion function
 * explicit `CAST` function
-* additional builtins
+* additional builtins `SGN`, `ENTIER`, `PRED`, `SUCC`, `COUNT`, `LENGTH`,
 * foreign function interface pragmas
 
 #### Line Comments ####
@@ -283,7 +283,7 @@ bar := UNSAFE.CAST(BarType, foo);
 #### Additional Built-in Types ####
 The extended dialect supports the following additional built-in types:
 ```modula-2
-OCTET, SHORTINT, SHORTCARD, LONGCARD;
+OCTET, LONGCARD;
 ```
 Module `UNSAFE` further provides type `BYTE` and constant `BytesPerWord`.
 
@@ -291,7 +291,7 @@ Module `UNSAFE` further provides type `BYTE` and constant `BytesPerWord`.
 
 The extended dialect supports the following additional built-in functions:
 ```modula-2
-COUNT, LENGTH, PRED, SUCC, MAXORD;
+SGN, ENTIER, PRED, SUCC, COUNT, LENGTH;
 ```
 Further, module `UNSAFE` provides the following bit manipulation primitives:
 ```modula-2
