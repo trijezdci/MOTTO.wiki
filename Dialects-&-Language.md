@@ -287,6 +287,9 @@ Further, module `UNSAFE` provides the following bit manipulation primitives:
 SHL, SHR, BWNOT, BWAND, BWOR, BWXOR;
 ```
 
+
+## Implementation Defined Features Common To All Dialects ##
+
 #### Foreign Function Interface Pragmas ####
 M2C supports foreign function interface pragmas `FFI` to declare a Modula-2 definition module as an interface for a foreign implementation module written in C and `FFIDENT` to map a Modula-2 identifier to a C identifier.
 ```modula-2
@@ -303,7 +306,14 @@ PROCEDURE wilma ( bar : CARDINAL ) : INTEGER <*FFIDENT="flintstones_wilma"*>;
 END Flintstones.
 ```
 
-## Implementation Defined Features Common To All Dialects ##
+#### Custom Identifier Translation Pragma ####
+M2C supports pragma `CNAME` to specify a user supplied translation of a Modula-2 identifier to a custom C identifier.
+```modula-2
+(* Modula-2 interface for C library jurassic_flintstones *)
+VAR fooBar <*CNAME="foobar"*> : BazType;
+```
+
+**Note** that the pragma delimiters in PIM3/4 mode are `(*$` and `*)` instead of `<*` and `*>`.
 
 #### Disabling Sections of Source Code ####
 
