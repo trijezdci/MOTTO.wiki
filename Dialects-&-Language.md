@@ -156,7 +156,7 @@ The extended dialect supports the use of the lowline `_` in identifiers.
 ```modula-2
 CONST ASCII_TAB = CHR(9);
 ```
-This feature is disabled by default and may be enabled by compiler option `--lowline-identifiers`. It is primarily intended for use with foreign function interfaces. In some cases it may be useful to visibly separate an all-caps acronym from a preceding or following word within a Modula-2 identifier.
+This feature is disabled by default and may be enabled by compiler option `--lowline-identifiers`. It is primarily intended for use with foreign function interfaces. In some cases it may be useful to visibly separate an all-caps acronym from a preceding or following word or another all-caps acronym within a Modula-2 identifier.
 
 #### Prefix Literals ####
 In place of PIM-style suffix literals, the extended dialect uses C-style prefix literals.
