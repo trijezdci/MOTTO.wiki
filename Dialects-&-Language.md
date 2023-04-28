@@ -152,7 +152,7 @@ In addition to block comments, the extended dialect supports Fortran-style line 
 ```
 
 #### Lowline Character in Identifiers ####
-The extended dialect supports the use of the lowline `_` in identifiers.
+The extended dialect supports the use of non-leading, non-trailing and non-consecutive lowline `_` in identifiers.
 ```modula-2
 CONST ASCII_TAB = CHR(9);
 ```
