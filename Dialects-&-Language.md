@@ -1,49 +1,77 @@
-## Dialect Selection ##
+# Dialect Modes
 
-M2C supports the following Modula-2 dialects:
-* following Wirth's 3rd Edition (PIM3)
-* following Wirth's 4th Edition (PIM4)
-* a PIM subset with language extensions (Ext)
+## Classic Mode ##
 
-#### Selecting PIM3 Mode ####
-To select the PIM3 dialect, use ...
+MOTTO supports a unified subset of the three dialects of the classic Modula-2 language described in the second, third and fourth editions of [*Programming in Modula-2*](https://link.springer.com/book/10.1007/978-3-642-83565-0) (Wirth, 1982-1983). The subset was derived following the recommendations in [*On the Maintenance of Classic Modula-2 Compilers*](https://arxiv.org/pdf/1809.07080) (Kowarsch, 2018).
 
-    m2c --pim3 sourcefile
+### Translating PIM2, PIM3, PIM4 ###
 
-#### Selecting PIM4 Mode ####
-To select the PIM4 dialect, use ...
+When translating legacy sources written in any of the classic dialects known as PIM2, PIM3 and PIM4, the sources are first reduced by the [M2-Redux](https://github.com/trijezdci/M2-Redux) utility to a unified, dialect-agnostic form. In a second stage the dialect-agnostic source files are translated by MOTTO to C99. In a third stage, the C99 source files are compiled, assembled and linked to executable code by clang, gcc or tcc.
 
-    m2c --pim4 sourcefile
+|reduction | translation | compilation | assembly | linking |
+|:--------:|:-----------:|:-----------:|:--------:|:-------:|
+| [M2-Redux](https://github.com/trijezdci/M2-Redux) | [MOTTO](https://github.com/trijezdci/MOTTO)      | clang/gcc/tcc| assembler | linker |
 
-#### Selecting Extended Mode ####
-To select the extended dialect, use ...
+To select classic mode use ...
 
-    m2c --ext sourcefile
+    motto --classic sourcefile
 
-## Language Features of the PIM Dialects ##
-When a PIM dialect is selected, certain outdated or unsafe language features specified in Wirth's language reports are disabled by default:
-* synonyms
-* octal literals
+
+## Extended Mode ##
+
+MOTTO further provides an extended mode that supports **indeterminate and extensible record types** as described in [*Modula-2 Revision 2010*](https://github.com/m2sf/m2bsk/wiki/Language-Specification) (Kowarsch & Sutcliffe, 2010-2021). However, it does not support the entire Modula-2 R10 specification. Variant record types are **not** supported in extended mode.
+
+### Translating Unified and Extended PIM
+
+When translating newly developed source code written in the unified and extended PIM dialect of MOTTO, no dialect reduction is required and the sources can be translated directly by MOTTO to C99, then compiled, assembled and linked to executable code by clang, gcc or tcc.
+
+| translation | compilation | assembly | linking |
+|:-----------:|:-----------:|:--------:|:-------:|
+| [MOTTO](https://github.com/trijezdci/MOTTO)      | clang/gcc/tcc| assembler | linker |
+
+To select extended mode use ...
+
+    motto --extended sourcefile
+
+
+## Language Features ##
+MOTTO supports a simplified and unified PIM dialect.
+
+The following outdated, redundant and non-essential features are **removed**: 
+* no synonyms
+* no octal literals
+* no module priority
+* no export lists
+* no local modules
+* no long form array type definitions
+* no `INT()`, `CARD()`, `TRUNC()`, `FLOAT()` and `LFLOAT()` functions
+
+The following features are **modified**:
+* unary minus
 * cast syntax
-* coroutines
-* variant records
-* local modules
+* module `SYSTEM`
+* `MIN()`, `MAX()`, `SIZE()` and `TSIZE()` functions
 
-Any of these features may be individually enabled using [compiler options](https://github.com/m2sf/m2c/wiki/Compiler-Options). For full PIM compliance use ...
+The following features are dependent on the dialect mode:
+* variant records and the `SIZE()` function (classic mode only)
+* indeterminate and extensible records (extended mode only)
 
-    m2c --pim3 --compliant sourcefile
-    m2c --pim4 --compliant sourcefile
+The following features are optional:
+* lowline `_` in identifiers (classic mode only)
+* `0x` prefix literals (extended mode only)
 
-#### Synonyms ####
-In place of PIM synonyms `~` and `&`, reserved words `NOT` and `AND` should be used.
-```modula-2
-foo := NOT bar; (* in place of ~ *)
-foo := bar AND baz; (* in place of & *)
-```
-In place of PIM synonym `<>`, symbol `#` should be used.
-```modula-2
-foo := bar # baz; (* in place of <> *)
-```
+The following features have been added:
+* escaped tab and newline in string literals
+* pervasive types `SYSTEM.BYTE` and `LONGCARD`
+
+
+### Changes ###
+* cardinal types are **not** subrange types of integer types (same as in PIM3)
+* `ARRAY OF CHAR` values are always terminated by ASCII NUL (same as in PIM4)
+* global variables are always read-only when imported (recommended by PIM)
+* functions `MIN()` and `MAX()` have been renamed to `TMIN()` and `TMAX()`
+* function `TSIZE()` is pervasive and function `SIZE() has moved to module `SYSTEM`
+* `FOR` loop control variables may not be read outside of the body of the `FOR` loop
 
 #### Octal Literals ####
 In place of octal character code literals, the built-in `CHR` function should be used.
@@ -66,68 +94,29 @@ bar := SYSTEM.CAST(BarType, foo); (* in place of BarType(foo) *)
 ```
 
 #### Module Priority ####
-Module priority syntax is recognised but always ignored.
+Module priority syntax has been removed.
 
-#### Legacy Export ####
-When compiler option `--legacy-export` is used, export directives in definition modules are permitted but ignored, allowing compilation of PIM2 sources in PIM3 or PIM4 dialect mode.
-
-#### Concurrency ####
-
-Alias type `PROC` is not defined. Coroutines are not implemented. This may or may not be implemented in the future.
+#### Export Lists ####
+The export statement has been removed.
 
 
-## Language Features of the Extended Dialect ##
-
-### Omissions ###
-Outdated and unsafe PIM language features are omitted in the extended dialect:
-* no synonyms
-* no suffix literals
-* no octal literals
-* no unqualified import
-* no implicit cast
-* no variant records
-* no module priority
-* no local modules
-* no `WITH` statement
-
-### Changes ###
-Some changes relative to PIM3 and PIM4 apply:
-* the set difference operator is `\` instead of `-`
-* opaque type definitions are marked by reserved word `OPAQUE`
-* all arrays are zero-index based, the lowest index is always 0
-* the `|` symbol within `CASE` statements is a branch prefix, not a separator
-* pseudo-module `SYSTEM` has been renamed to `UNSAFE`
-* cardinal types are not subrange types of integer types (same as in PIM3)
-* `ARRAY OF CHAR` values are always terminated by ASCII NUL (same as in PIM4)
-* global variables are always read-only when imported (recommended by PIM)
-* various built-in functions and procedures have been moved or renamed or replaced
 
 
-#### Zero-Index Based Arrays ####
-All arrays are zero-index based. Array declarations do not specify an index range but the number of elements.
-```modula-2
-TYPE Str80 = ARRAY 80 OF CHAR; (* equivalent to ARRAY [0..79] OF CHAR in PIM3/4 dialect mode *)
-```
-In the above example, the lowest index of array type `Str80` is `0` and the highest is `79`. The index type is `LONGCARD`.
+
+
+
 
 #### Changes in Built-in Functions and Procedures
 
 PIM3/4                      | Ext                                  | Change
 ----------------------------|--------------------------------------|-------------
 pervasive function `CAP`    | library function `Char.toUpper()`    | replaced
-pervasive function `FLOAT`  | pervasive function `CONV`            | obsoleted
-pervasive function `HIGH`   | pervasive function `COUNT`           | obsoleted
+pervasive function `FLOAT`  | pervasive function `VAL`             | obsoleted
 pervasive function `MAX`    | pervasive function `TMAX`            | renamed
 pervasive function `MIN`    | pervasive function `TMIN`            | renamed
 pervasive function `TRUNC`  | library function `RealMath.trunc()`  | replaced
 pervasive function `SIZE`   | -                                    | removed
 function `SYSTEM.TSIZE`     | pervasive function `TSIZE`           | moved
-pervasive function `VAL`    | pervasive function `CONV`            | renamed
-pervasive procedure `HALT`  | built-in `UNSAFE.HALT`               | moved
-pervasive procedure `INC`   | postfix increment syntax `++`        | replaced
-pervasive procedure `DEC`   | postfix decrement syntax `--`        | replaced
-pervasive procedure `INCL`  | pervasive procedure `INSERT`         | renamed
-pervasive procedure `EXCL`  | pervasive procedure `REMOVE`         | renamed
 
 The return type of pervasive function `TSIZE` is `LONGCARD`, its result is given in octets
 
@@ -136,20 +125,14 @@ In addition to the basic PIM subset, the extended dialect supports a number of l
 * line comments
 * lowline character in identifiers
 * prefix literals replacing suffix literals
-* escaped tab and newline in string literals
 * increment and decrement statements
 * `CONST` parameters
 * variadic parameters
 * extensible record types
 * indeterminate record types
-* explicit typecast function `UNSAFE.CAST`
+* explicit typecast function `SYSTEM.CAST`
 * additional pervasive functions and built-ins
 
-#### Line Comments ####
-In addition to block comments, the extended dialect supports Fortran-style line comments.
-```fortran
-! this is a line comment, terminating at the end-of-line
-```
 
 #### Lowline Character in Identifiers ####
 The extended dialect supports the use of non-leading, non-trailing and non-consecutive lowline `_` in identifiers.
@@ -162,7 +145,6 @@ This feature is disabled by default and may be enabled by compiler option `--low
 In place of PIM-style suffix literals, the extended dialect uses C-style prefix literals.
 ```modula-2
 CONST int = 0xFF00; (* whole number *)
-CONST newLine = 0uA; (* character *)
 ```
 
 #### Escaped Tab and Newline ####
@@ -170,44 +152,6 @@ The extended dialect supports C-style `\t` and `\n` escaped character codes with
 ```modula-2
 CONST header = "Foo\tBar\tBaz";
 CONST newLine = "This is the end of the line\n";
-```
-
-#### Increment and Decrement Statements ####
-The extended dialect supports C-style postfix increment and decrement statements.
-```modula-2
-index++;
-counter--;
-```
-Unlike C, the notation is only permitted in statements, not in expressions. 
-
-#### CONST Parameters ####
-The extended dialect supports the `CONST` attribute in formal types and formal parameters. Parameters marked with the `CONST` attribute are immutable within the procedure or function.
-```modula-2
-TYPE P = PROCEDURE ( CONST ARRAY OF CHAR );
-PROCEDURE WriteString ( CONST s : ARRAY OF CHAR );
-```
-
-#### Variadic Parameters ####
-The extended dialect supports the `ARGLIST` attribute in formal types and formal parameters. Parameters marked with the `ARGLIST ` attribute may be passed a variable number of arguments.
-```modula-2
-PROCEDURE newVector ( values : ARGLIST OF REAL ) : Vector;
-
-VAR v1, v2, v3 : Vector;
-
-v1 := newVector(1.2, 3.4); (* two arguments *)
-v2 := newVector(1.2, 3.4, 5.6); (* three arguments *)
-v3 := newVector(1.2, 3.4, 5.6, 7.8); (* four arguments *)
-```
-Within the procedure or function, the argument count may be obtained using built-in function `COUNT` and the arguments are addressable using array subscript notation.
-```modula-2
-PROCEDURE PrintList ( values : ARGLIST OF REAL );
-VAR index : CARDINAL;
-BEGIN
-  FOR index := 0 TO COUNT(values)-1 DO
-    WriteReal(values[index]);
-    WriteLn
-  END
-END PrintList;
 ```
 
 #### Extensible Record Types ####
@@ -275,28 +219,24 @@ b^.size := 0; (* compile time error: no such field 'size' *)
 
 #### Explicit Cast Function ####
 
-In place of PIM cast syntax, the extended dialect provides a `CAST` function which may be imported from module `UNSAFE`.
+In place of PIM cast syntax, the extended dialect provides a `CAST` function which may be imported from module `SYSTEM`.
 ```modula-2
-IMPORT UNSAFE;
+IMPORT SYSTEM;
 
-foo := UNSAFE.CAST(FooType, bar);
-bar := UNSAFE.CAST(BarType, foo);
+foo := SYSTEM.CAST(FooType, bar);
+bar := SYSTEM.CAST(BarType, foo);
 ```
 
 #### Additional Built-in Types ####
 The extended dialect supports the following additional built-in types:
 ```modula-2
-OCTET, LONGCARD;
+SYSTEM.BYTE, LONGCARD;
 ```
-Module `UNSAFE` further provides type `BYTE` and constant `BytesPerWord`.
+Module `SYSTEM` further provides constant `BytesPerWord`.
 
 #### Additional Built-in Functions ####
 
-The extended dialect supports the following additional built-in functions:
-```modula-2
-SGN, ENTIER, PRED, SUCC, COUNT, LENGTH;
-```
-Further, module `UNSAFE` provides the following bit manipulation primitives:
+Further, module `SYSTEM` provides the following bit manipulation primitives:
 ```modula-2
 SHL, SHR, BWNOT, BWAND, BWOR, BWXOR;
 ```
@@ -321,19 +261,18 @@ END Flintstones.
 ```
 
 #### Custom Identifier Translation Pragma ####
-M2C supports pragma `CNAME` to specify a user supplied translation of a Modula-2 identifier to a custom C identifier.
+MOTTE supports pragma `FFIDENT` to specify a user supplied translation of a Modula-2 identifier to a custom C identifier.
 ```modula-2
-VAR fooBar <*CNAME="foobar"*> : BazType;
+VAR fooBar : BazType (*$FFIDENT="foobar"*) ;
 ```
 In the example above, Modula-2 identifier `fooBar` is translated to `foobar` in the generated C source code.
 
 
-**Note** that pragma delimiters in PIM3/4 mode are `(*$` and `*)` instead of `<*` and `*>`.
 
 
 #### Disabling Sections of Source Code ####
 
-M2C supports special non-nesting tags `?<` and `>?` to temporarily and safely disable arbitrary sections of source code. The tags must always be used at the first column of a line. The compiler emits a warning for each disabled code section.
+MOTTO supports special non-nesting tags `?<` and `>?` to temporarily and safely disable arbitrary sections of source code. The tags must always be used at the first column of a line. The compiler emits a warning for each disabled code section.
 ```modula-2
 MODULE Foo;
 ?<
@@ -347,11 +286,11 @@ Please note that these tags are debugging aids. They should be removed again bef
 
 #### Size of Type WORD ####
 
-The size of built-in type `WORD` is implementation defined. In M2C it is defined as one octet.
+The size of built-in type `WORD` is implementation defined.
 
 #### Source File Types ####
 
-M2C recognises source files according to their file types.
+MOTTO recognises source files according to their file types.
 
 Source File            | File Types
 -----------------------|------------------
