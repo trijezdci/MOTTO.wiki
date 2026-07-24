@@ -27,9 +27,9 @@ When translating legacy sources written in any of the classic dialects known as 
 
 ## Extended Mode ##
 
-MOTTO further provides an extended mode that supports indeterminate and extensible record types as described in [*Modula-2 Revision 2010*](https://github.com/m2sf/m2bsk/wiki/Language-Specification) (Kowarsch & Sutcliffe, 2010-2021). However, it does not support the entire Modula-2 R10 specification.
+MOTTO further provides an extended mode that supports **indeterminate and extensible record types** as described in [*Modula-2 Revision 2010*](https://github.com/m2sf/m2bsk/wiki/Language-Specification) (Kowarsch & Sutcliffe, 2010-2021). However, it does not support the entire Modula-2 R10 specification.
 
-### Translating Unified PIM
+### Translating Unified and Extended PIM
 
 When translating newly developed source code written in the unified and extended PIM dialect of MOTTO, no dialect reduction is required and the sources can be translated directly by MOTTO to C99, then compiled, assembled and linked to executable code by clang, gcc or tcc.
 
