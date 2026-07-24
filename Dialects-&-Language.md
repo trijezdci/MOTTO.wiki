@@ -120,19 +120,6 @@ function `SYSTEM.TSIZE`     | pervasive function `TSIZE`           | moved
 
 The return type of pervasive function `TSIZE` is `LONGCARD`, its result is given in octets
 
-### Extensions ###
-In addition to the basic PIM subset, the extended dialect supports a number of language extensions drawn from Oberon and Modula-2 R10 which are described below.
-* line comments
-* lowline character in identifiers
-* prefix literals replacing suffix literals
-* increment and decrement statements
-* `CONST` parameters
-* variadic parameters
-* extensible record types
-* indeterminate record types
-* explicit typecast function `SYSTEM.CAST`
-* additional pervasive functions and built-ins
-
 
 #### Lowline Character in Identifiers ####
 The extended dialect supports the use of non-leading, non-trailing and non-consecutive lowline `_` in identifiers.
