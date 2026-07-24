@@ -38,8 +38,8 @@ all diagnostics are off
     --ast, --xlat, --obj, --preserve-comments
 
 ## Dialect Options ###
-    --classic (see capability table below)
-    --extended (see capability table below)
+    --classic (variant record support)
+    --extended (indeterminate and extensible record support)
 
 ### Default ###
     --classic
@@ -47,15 +47,15 @@ all diagnostics are off
 ## Capability Options ##
 
 ### Available in Classic Mode ###
-  --lowline-identifiers, --no-lowline-identifiers
+    --lowline-identifiers, --no-lowline-identifiers
 
 #### Default ####
-  --no-lowline-identifiers
+    --no-lowline-identifiers
 
 ### Available in Extended Mode ###
-  --suffix-literals, --no-suffix-literals
+    --suffix-literals, --no-suffix-literals
 
 #### Default
-  --suffix-literals
+    --suffix-literals
 
 +++
