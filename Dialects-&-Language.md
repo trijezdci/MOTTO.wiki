@@ -46,7 +46,7 @@ The following features have been **removed**:
 * no export lists
 * no local modules
 * no long form array type definitions
-* no `INT()`, `CARD()`, `TRUNC()`, `FLOAT()` and `LFLOAT()` functions
+* no `TRUNC()` and `FLOAT()` functions
 
 ### Modified Features ###
 
@@ -127,10 +127,7 @@ The `EXPORT` statement has been removed.
 
 | PIM2 / PIM3 / PIM4            | MOTTO                                | Change
 |:----------------------------- |:------------------------------------ |:-----------
-| pervasive function `CARD()`   | pervasive function `VAL()`           | obsoleted
-| pervasive function `INT()`    | pervasive function `VAL()`           | obsoleted
 | pervasive function `FLOAT()`  | pervasive function `VAL()`           | obsoleted
-| pervasive function `LFLOAT()` | pervasive function `VAL()`           | obsoleted
 | pervasive function `MAX()`    | pervasive function `TMAX()`          | renamed
 | pervasive function `MIN()`    | pervasive function `TMIN()`          | renamed
 | pervasive function `TRUNC()`  | library function `RealMath.trunc()`  | replaced
