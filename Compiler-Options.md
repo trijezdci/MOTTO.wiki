@@ -47,24 +47,28 @@ all diagnostics are off
 ## Capability Options ##
 
 ### Suffix Literals ###
-  --suffix-literals, --no-suffix-literals
+    --suffix-literals, --no-suffix-literals
 
 #### Defaults ####
+
 in legacy mode, the default is `--suffix-literals`
+
 in modern mode, the default is `--no-suffix-literals`
 
 ### Prefix Literals ###
-  --prefix-literals, --no-prefix-literals
+    --prefix-literals, --no-prefix-literals
 
 #### Defaults ####
+
 in legacy mode, the default is `--no-prefix-literals`
+
 in modern mode, the default is `--prefix-literals`
 
 ### WORD Size ###
-  --wordsize-16bit, --wordsize-32bit
+    --wordsize-16bit, --wordsize-32bit
 
 #### Default
-  --wordsize-32bit
+    --wordsize-32bit
 
 ### Lowline Identifiers ###
     --lowline-identifiers, --no-lowline-identifiers
