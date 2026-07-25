@@ -128,11 +128,11 @@ The export statement has been removed.
 The return type of pervasive function `TSIZE` is `LONGCARD`, its result is given in octets
 
 #### Lowline Character in Identifiers ####
-The extended dialect supports the use of non-leading, non-trailing and non-consecutive lowline `_` in identifiers.
+The classic dialect mode supports the use of non-leading, non-trailing and non-consecutive lowline `_` in identifiers.
 ```modula-2
 CONST ASCII_TAB = CHR(9);
 ```
-This feature is disabled by default and may be enabled by compiler option `--lowline-identifiers`. It is primarily intended for use with foreign function interfaces. In some cases it may be useful to visibly separate an all-caps acronym from a preceding or following word or another all-caps acronym within a Modula-2 identifier.
+This feature is disabled by default and may be enabled by compiler option `--lowline-identifiers`. It is primarily intended for use with foreign function interfaces. Ideally, pragma `FFIDENT` should be used instead.
 
 #### Prefix Literals ####
 In place of PIM-style suffix literals, the extended dialect uses C-style prefix literals.
@@ -141,14 +141,14 @@ CONST int = 0xFF00; (* whole number *)
 ```
 
 #### Escaped Tab and Newline ####
-The extended dialect supports C-style `\t` and `\n` escaped character codes within string literals.
+The extended dialect mode supports C-style `\t` and `\n` escaped character codes within string literals.
 ```modula-2
 CONST header = "Foo\tBar\tBaz";
 CONST newLine = "This is the end of the line\n";
 ```
 
 #### Extensible Record Types ####
-In place of variant record types, the extended dialect provides Oberon-style extensible record types.
+In place of variant record types, the extended dialect mode provides Oberon-style extensible record types.
 ```modula-2
 TYPE Base = RECORD ( NIL )
   (* compiler inserts hidden type tag *)
@@ -254,7 +254,7 @@ END Flintstones.
 ```
 
 #### Custom Identifier Translation Pragma ####
-MOTTE supports pragma `FFIDENT` to specify a user supplied translation of a Modula-2 identifier to a custom C identifier.
+MOTTO supports pragma `FFIDENT` to specify a user supplied translation of a Modula-2 identifier to a custom C identifier.
 ```modula-2
 VAR fooBar : BazType (*$FFIDENT="foobar"*) ;
 ```
