@@ -147,9 +147,9 @@ CONST int = 0xFF00; (* whole number *)
 In legacy mode, this feature is disabled by default. It may be enabled with compiler option `--prefix-literals`.
 
 
-#### Escaped Tab and Newline ####
+### Escaped Tab and Newline ###
 
-String literals may contain backslash escaped tabulator and newline characters.
+String literals may contain backslash-escaped tab and newline characters.
 ```modula-2
 CONST Backslash = "\\";
 CONST header = "Foo\tBar\tBaz";
@@ -303,7 +303,7 @@ CONST ASCII_TAB = CHR(9);
 This feature is disabled by default and may be enabled by compiler option `--lowline-identifiers`. It is primarily intended for use with foreign function interfaces. Ideally, pragma `FFIDENT` should be used instead.
 
 
-#### Source File Types ####
+### Source File Types ###
 
 MOTTO recognises source files according to their file type.
 
