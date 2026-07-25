@@ -78,14 +78,14 @@ Features that were ambiguous or different between PIM editions have been **unifi
 ### Mode Dependent Features ###
 
 The following features are dependent on the dialect mode:
-* variant records and the `SIZE()` function (classic mode only)
-* indeterminate and extensible records (extended mode only)
+* variant records and the `SIZE()` function (legacy mode only)
+* indeterminate and extensible records (modern mode only)
 
 ### Mode Dependent Defaults ####
 
 The defaults for radix-16 literals depend on the dialect mode:
-* `H` suffixed radix-16 literals are the default in classic mode
-* `0x` prefixed radix-16 literals are the default in extended mode
+* `H` suffixed radix-16 literals are the default in legacy mode
+* `0x` prefixed radix-16 literals are the default in modern mode
 
 ### Optional Feature ###
 
