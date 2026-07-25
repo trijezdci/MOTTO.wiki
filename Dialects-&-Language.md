@@ -135,14 +135,17 @@ The `EXPORT` statement has been removed.
 | pervasive function `SIZE`   | function `SYSTEM.SIZE()`             | moved
 | function `SYSTEM.TSIZE`     | pervasive function `TSIZE()`         | moved
 
-The return type of functions `SYSTEM.SIZE and `TSIZE` is `LONGCARD`, results are expressed in octets.
+The return type of functions `SYSTEM.SIZE` and `TSIZE` is `LONGCARD`, results are expressed in octets.
 
 
-#### Prefix Literals ####
-In place of PIM-style suffix literals, the extended dialect uses C-style prefix literals.
+### Prefix Literals ###
+
+MOTTO supports C-style `0x` prefixed radix-16 literals.
 ```modula-2
 CONST int = 0xFF00; (* whole number *)
 ```
+In legacy mode, this feature is disabled by default. It may be enabled with compiler option `--prefix-literals`.
+
 
 #### Escaped Tab and Newline ####
 
@@ -154,6 +157,7 @@ CONST newLine = "This is the end of the line\n";
 ```
 
 ### Extensible Record Types ###
+
 In place of variant record types, the modern dialect mode provides Oberon-style extensible record types.
 ```modula-2
 TYPE Base = RECORD ( NIL )
@@ -186,7 +190,9 @@ END bam;
 ```
 In the above example, the `CASE` statement is used to test the actual type of a record of an extensible type. The hidden type tag field of the record is used to determine its actual type at runtime. Only those fields that are present in the actual type are accessible. Addressing such fields outside of the appropriate case branch in a `CASE` statement raises a compile time error. This facility obsoletes Oberon type guard syntax.
 
-#### Indeterminate Record Types ####
+
+### Indeterminate Record Types ###
+
 The extended dialect supports a type safe and bounds checked variant of C99-style variable length array members.
 ```modula-2
 TYPE Buffer = POINTER TO RECORD
@@ -248,6 +254,11 @@ PROCEDURE BWOR ( leftVal, rightVal : T ) : T;
 PROCEDURE BWXOR ( leftVal, rightVal : T ) : T;
 ```
 where operand type `T` may be any of `CHAR`, `WORD`, `CARDINAL`, `INTEGER`, `LONGINT`, `LONGCARD`. Operand types must match.
+
+Module `SYSTEM` provides function `SIZE` which is exclusive for use with variant records:
+```modula-2
+PROCEDURE SIZE ( variable : VariantRecordType ) : LONGCARD;
+```
 
 
 ### Foreign Function Interface Pragmas ###
