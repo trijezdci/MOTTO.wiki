@@ -64,6 +64,7 @@ The following features are **modified**:
 #### Added Features ####
 
 The following features have been **added**:
+* `0x` prefixed radix-16 literals
 * escaped tab `\t` and newline `\n` in string literals
 * type `SYSTEM.BYTE` and pervasive type `LONGCARD`
 
@@ -81,10 +82,19 @@ The following features are dependent on the dialect mode:
 * variant records and the `SIZE()` function (classic mode only)
 * indeterminate and extensible records (extended mode only)
 
-The following mode dependent features are optional:
-* lowline `_` in identifiers (classic mode only)
-* `0x` prefixed radix-16 literals(extended mode only)
+#### Mode Dependent Defaults #####
 
+The defaults for radix-16 literals depend on the dialect mode:
+* `H` suffixed radix-16 literals are the default in classic mode
+* `0x` prefixed radix-16 literals are the default in extended mode
+
+#### Optional Features ####
+
+The following feature is optional:
+* lowline `_` in identifiers (use with care)
+
+
+### In Detail ###
 
 #### Octal Literals ####
 In place of octal character code literals, the built-in `CHR` function should be used.
@@ -116,7 +126,6 @@ The export statement has been removed.
 
 | PIM2 / PIM3 / PIM4          | MOTTO                                | Change
 |:--------------------------- |:------------------------------------ |:-----------
-| pervasive function `CAP`    | library function `Char.toUpper()`    | replaced
 | pervasive function `FLOAT`  | pervasive function `VAL()`           | obsoleted
 | pervasive function `LFLOAT` | pervasive function `VAL()`           | obsoleted
 | pervasive function `MAX`    | pervasive function `TMAX()`          | renamed
@@ -285,10 +294,10 @@ The size of built-in type `WORD` is implementation defined.
 
 MOTTO recognises source files according to their file types.
 
-Source File            | File Types
------------------------|------------------
-Definition modules     | `.def` or `.DEF`
-Implementation modules | `.mod` or `.MOD`
-Program modules        | `.mod` or `.MOD`
+| Source File            | File Types
+|:---------------------- |:------------------
+| Definition modules     | `.def` or `.DEF`
+| Implementation modules | `.mod` or `.MOD`
+| Program modules        | `.mod` or `.MOD`
 
 +++
