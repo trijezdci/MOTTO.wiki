@@ -41,6 +41,14 @@ When translating newly developed source code written in the unified and extended
 
 The ISO Modula-2 dialect will **NOT** be supported. For an ISO Modula-2 compiler that can generate C, see [XDS-C](https://github.com/excelsior-oss/xds-2.60#xds-c).
 
+## Language ##
+
+See [Dialect & Language](https://github.com/trijezdci/MOTTO/wiki/Dialects-&-Language)
+
+## Compiler Options ##
+
+See [Compiler Options](https://github.com/trijezdci/MOTTO/wiki/Compiler-Options)
+
 ## Grammar ##
 
 The grammar of the compiler is in the project repository
