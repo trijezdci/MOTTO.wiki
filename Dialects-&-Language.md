@@ -148,7 +148,7 @@ In legacy mode, this feature is disabled by default. It may be enabled with comp
 
 ### Escaped Tab and Newline ###
 
-String literals may contain backslash-escaped tab and newline characters.
+String literals may contain backslash-escaped tab and newline characters. Backslash must always be escaped.
 ```modula-2
 CONST Backslash = "\\";
 CONST header = "Foo\tBar\tBaz";
