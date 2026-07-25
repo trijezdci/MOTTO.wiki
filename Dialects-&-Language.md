@@ -1,6 +1,6 @@
 # Dialect Modes
 
-## Classic Mode ##
+## Legacy Mode ##
 
 MOTTO supports a unified subset of the three dialects of the classic Modula-2 language described in the second, third and fourth editions of [*Programming in Modula-2*](https://link.springer.com/book/10.1007/978-3-642-83565-0) (Wirth, 1982-1983). The subset was derived following the recommendations in [*On the Maintenance of Classic Modula-2 Compilers*](https://arxiv.org/pdf/1809.07080) (Kowarsch, 2018).
 
@@ -12,14 +12,14 @@ When translating legacy sources written in any of the classic dialects known as 
 |:--------:|:-----------:|:-----------:|:--------:|:-------:|
 | [M2-Redux](https://github.com/trijezdci/M2-Redux) | [MOTTO](https://github.com/trijezdci/MOTTO)      | clang/gcc/tcc| assembler | linker |
 
-To select classic mode use ...
+To select legacy mode use ...
 
-    motto --classic sourcefile
+    motto --legacy sourcefile
 
 
-## Extended Mode ##
+## Modern Mode ##
 
-MOTTO further provides an extended mode that supports **indeterminate and extensible record types** as described in [*Modula-2 Revision 2010*](https://github.com/m2sf/m2bsk/wiki/Language-Specification) (Kowarsch & Sutcliffe, 2010-2021). However, it does not support the entire Modula-2 R10 specification. Variant record types are **not** supported in extended mode.
+MOTTO further provides a modern mode that supports **indeterminate and extensible record types** as described in [*Modula-2 Revision 2010*](https://github.com/m2sf/m2bsk/wiki/Language-Specification) (Kowarsch & Sutcliffe, 2010-2021). However, it does not support the entire Modula-2 R10 specification. Variant record types are **not** supported in extended mode.
 
 ### Translating Unified and Extended PIM
 
@@ -29,18 +29,17 @@ When translating newly developed source code written in the unified and extended
 |:-----------:|:-----------:|:--------:|:-------:|
 | [MOTTO](https://github.com/trijezdci/MOTTO)      | clang/gcc/tcc| assembler | linker |
 
-To select extended mode use ...
+To select modern mode use ...
 
-    motto --extended sourcefile
+    motto --modern sourcefile
 
 
-## Language Features ##
+## Language Overview ##
 
-### Overview ###
 
-#### Removed Features ####
+### Removed Features ###
 
-The following features are **removed**: 
+The following features have been **removed**: 
 * no synonyms
 * no octal literals
 * no module priority
@@ -49,9 +48,9 @@ The following features are **removed**:
 * no long form array type definitions
 * no `INT()`, `CARD()`, `TRUNC()`, `FLOAT()` and `LFLOAT()` functions
 
-#### Modified Features ####
+### Modified Features ###
 
-The following features are **modified**:
+The following features have been **modified**:
 * unary minus
 * cast syntax
 * module `SYSTEM`
@@ -61,14 +60,14 @@ The following features are **modified**:
 * functions `MIN()` and `MAX()` have been renamed to `TMIN()` and `TMAX()`
 * function `TSIZE()` is pervasive and function `SIZE()` has moved to module `SYSTEM`
 
-#### Added Features ####
+### Added Features ###
 
 The following features have been **added**:
 * `0x` prefixed radix-16 literals
 * escaped tab `\t` and newline `\n` in string literals
 * type `SYSTEM.BYTE` and pervasive type `LONGCARD`
 
-#### Unified Features ####
+### Unified Features ###
 
 Features that were ambiguous or different between PIM editions have been **unified**:
 * cardinal types are **not** subrange types of integer types (follows PIM3)
@@ -76,38 +75,38 @@ Features that were ambiguous or different between PIM editions have been **unifi
 * `DIV` and `MOD` are based on floored integer division (follows PIM4)
 * unary minus may not precede multi-term expression unless enclosed in parentheses
 
-#### Mode Dependent Features ####
+### Mode Dependent Features ###
 
 The following features are dependent on the dialect mode:
 * variant records and the `SIZE()` function (classic mode only)
 * indeterminate and extensible records (extended mode only)
 
-#### Mode Dependent Defaults #####
+### Mode Dependent Defaults ####
 
 The defaults for radix-16 literals depend on the dialect mode:
 * `H` suffixed radix-16 literals are the default in classic mode
 * `0x` prefixed radix-16 literals are the default in extended mode
 
-#### Optional Features ####
+### Optional Feature ###
 
 The following feature is optional:
 * lowline `_` in identifiers (use with care)
 
 
-### In Detail ###
+## Language In Detail ##
 
-#### Octal Literals ####
-In place of octal character code literals, the built-in `CHR` function should be used.
+### Octal Literals ###
+In place of octal character code literals, pervasive function `CHR` is used.
 ```modula-2
 CONST newLine = CHR(10); (* in place of 12C *)
 ```
-In place of octal number literals, decimal number literals should be used.
+In place of octal number literals, decimal number literals are used.
 ```modula-2
 CONST foo = 255; (* in place of 377B *)
 ```
 
-#### Cast Syntax ####
-In place of PIM cast syntax, the PIM dialect modes provide a `CAST` function which may be imported from module `SYSTEM`.
+### Cast Syntax ###
+Function `SYSTEM.CAST()` replaces PIM cast syntax.
 
 ```modula-2
 IMPORT SYSTEM;
@@ -116,13 +115,15 @@ foo := SYSTEM.CAST(FooType, bar); (* in place of FooType(bar) *)
 bar := SYSTEM.CAST(BarType, foo); (* in place of BarType(foo) *)
 ```
 
-#### Module Priority ####
+### Module Priority ###
+
 Module priority syntax has been removed.
 
-#### Export Lists ####
-The export statement has been removed.
+### Export Lists ###
 
-#### Changes in Built-in Functions and Procedures
+The `EXPORT` statement has been removed.
+
+### Pervasive Functions and Procedures
 
 | PIM2 / PIM3 / PIM4          | MOTTO                                | Change
 |:--------------------------- |:------------------------------------ |:-----------
@@ -134,14 +135,8 @@ The export statement has been removed.
 | pervasive function `SIZE`   | function `SYSTEM.SIZE()`             | moved
 | function `SYSTEM.TSIZE`     | pervasive function `TSIZE()`         | moved
 
-The return type of pervasive function `TSIZE` is `LONGCARD`, its result is given in octets
+The return type of functions `SYSTEM.SIZE and `TSIZE` is `LONGCARD`, results are expressed in octets.
 
-#### Lowline Character in Identifiers ####
-The classic dialect mode supports the use of non-leading, non-trailing and non-consecutive lowline `_` in identifiers.
-```modula-2
-CONST ASCII_TAB = CHR(9);
-```
-This feature is disabled by default and may be enabled by compiler option `--lowline-identifiers`. It is primarily intended for use with foreign function interfaces. Ideally, pragma `FFIDENT` should be used instead.
 
 #### Prefix Literals ####
 In place of PIM-style suffix literals, the extended dialect uses C-style prefix literals.
@@ -150,14 +145,16 @@ CONST int = 0xFF00; (* whole number *)
 ```
 
 #### Escaped Tab and Newline ####
-The extended dialect mode supports C-style `\t` and `\n` escaped character codes within string literals.
+
+String literals may contain backslash escaped tabulator and newline characters.
 ```modula-2
+CONST Backslash = "\\";
 CONST header = "Foo\tBar\tBaz";
 CONST newLine = "This is the end of the line\n";
 ```
 
-#### Extensible Record Types ####
-In place of variant record types, the extended dialect mode provides Oberon-style extensible record types.
+### Extensible Record Types ###
+In place of variant record types, the modern dialect mode provides Oberon-style extensible record types.
 ```modula-2
 TYPE Base = RECORD ( NIL )
   (* compiler inserts hidden type tag *)
@@ -219,34 +216,42 @@ END;
 b^.size := 0; (* compile time error: no such field 'size' *)
 ```
 
-#### Explicit Cast Function ####
 
-In place of PIM cast syntax, the extended dialect provides a `CAST` function which may be imported from module `SYSTEM`.
+### Module SYSTEM ###
+
+Module `SYSTEM` provides constant `BytesPerWord` with the number of bytes in a `WORD` given in octets.
+
 ```modula-2
-IMPORT SYSTEM;
-
-foo := SYSTEM.CAST(FooType, bar);
-bar := SYSTEM.CAST(BarType, foo);
+CONST BytePerWord = <<target dependent value>> ;
 ```
 
-#### Additional Built-in Types ####
-The extended dialect supports the following additional built-in types:
-```modula-2
-SYSTEM.BYTE, LONGCARD;
-```
-Module `SYSTEM` further provides constant `BytesPerWord`.
+Module `SYSTEM` provides type `SYSTEM.BYTE`.
 
-#### Additional Built-in Functions ####
-
-Further, module `SYSTEM` provides the following bit manipulation primitives:
+Module `SYSTEM` provides a cast function:
 ```modula-2
-SHL, SHR, BWNOT, BWAND, BWOR, BWXOR;
+PROCEDURE CAST ( <<target type identifier>>; value : SourceType ) : TargetType;
 ```
 
+Module `SYSTEM` provides the following bit manipulation functions:
+```modula-2
+(* shift left *)
+PROCEDURE SHL ( value : T; shiftFactor : CARDINAL ) : T ;
+(* shift right *)
+PROCEDURE SHR ( value : T; shiftFactor : CARDINAL ) : T ;
+(* bitwise not *)
+PROCEDURE BWNOT ( value : T ) : T;
+(* bitwise and *)
+PROCEDURE BWAND ( leftVal, rightVal : T ) : T;
+(* bitwise or *)
+PROCEDURE BWOR ( leftVal, rightVal : T ) : T;
+(* bitwise xor *)
+PROCEDURE BWXOR ( leftVal, rightVal : T ) : T;
+```
+where operand type `T` may be any of `CHAR`, `WORD`, `CARDINAL`, `INTEGER`, `LONGINT`, `LONGCARD`. Operand types must match.
 
-## Implementation Defined Features Common To All Dialects ##
 
-#### Foreign Function Interface Pragmas ####
+### Foreign Function Interface Pragmas ###
+
 M2C supports foreign function interface pragmas `FFI` to declare a Modula-2 definition module as an interface for a foreign implementation module written in C and `FFIDENT` to map a Modula-2 identifier to a C library provided identifier.
 ```modula-2
 (* Modula-2 interface for C library jurassic_flintstones *)
@@ -262,17 +267,8 @@ PROCEDURE wilma ( bar : CARDINAL ) : INTEGER <*FFIDENT="flintstones_wilma"*>;
 END Flintstones.
 ```
 
-#### Custom Identifier Translation Pragma ####
-MOTTO supports pragma `FFIDENT` to specify a user supplied translation of a Modula-2 identifier to a custom C identifier.
-```modula-2
-VAR fooBar : BazType (*$FFIDENT="foobar"*) ;
-```
-In the example above, Modula-2 identifier `fooBar` is translated to `foobar` in the generated C source code.
 
-
-
-
-#### Disabling Sections of Source Code ####
+### Disabling Sections of Source Code ###
 
 MOTTO supports special non-nesting tags `?<` and `>?` to temporarily and safely disable arbitrary sections of source code. The tags must always be used at the first column of a line. The compiler emits a warning for each disabled code section.
 ```modula-2
@@ -286,18 +282,24 @@ END Foo.
 ```
 Please note that these tags are debugging aids. They should be removed again before the code is committed to a repository or published or shipped. They should not be used for commenting either. Hence the warnings.
 
-#### Size of Type WORD ####
 
-The size of built-in type `WORD` is implementation defined.
+### Lowline Character in Identifiers ###
+
+Identifiers may contain non-leading, non-trailing and non-consecutive lowline `_` characters.
+```modula-2
+CONST ASCII_TAB = CHR(9);
+```
+This feature is disabled by default and may be enabled by compiler option `--lowline-identifiers`. It is primarily intended for use with foreign function interfaces. Ideally, pragma `FFIDENT` should be used instead.
+
 
 #### Source File Types ####
 
-MOTTO recognises source files according to their file types.
+MOTTO recognises source files according to their file type.
 
-| Source File            | File Types
-|:---------------------- |:------------------
-| Definition modules     | `.def` or `.DEF`
-| Implementation modules | `.mod` or `.MOD`
-| Program modules        | `.mod` or `.MOD`
+| Source File            | File Type
+|:---------------------- |:----------
+| Definition modules     | `.def`
+| Implementation modules | `.mod`
+| Program modules        | `.mod`
 
 +++
