@@ -35,9 +35,12 @@ To select extended mode use ...
 
 
 ## Language Features ##
-MOTTO supports a simplified and unified PIM dialect.
 
-The following outdated, redundant and non-essential features are **removed**: 
+### Overview ###
+
+#### Removed Features ####
+
+The following features are **removed**: 
 * no synonyms
 * no octal literals
 * no module priority
@@ -46,32 +49,43 @@ The following outdated, redundant and non-essential features are **removed**:
 * no long form array type definitions
 * no `INT()`, `CARD()`, `TRUNC()`, `FLOAT()` and `LFLOAT()` functions
 
+#### Modified Features ####
+
 The following features are **modified**:
 * unary minus
 * cast syntax
 * module `SYSTEM`
+* semantics of `FOR` loop control variables
 * `MIN()`, `MAX()`, `SIZE()` and `TSIZE()` functions
+* global variables are always read-only when imported (recommended by PIM)
+
+#### Added Features ####
+
+The following features have been **added**:
+* escaped tab `\t` and newline `\n` in string literals
+* type `SYSTEM.BYTE` and pervasive type `LONGCARD`
+
+#### Unified Features ####
+
+Features that were ambiguous or different between PIM editions have been **unified**:
+* cardinal types are **not** subrange types of integer types (follows PIM3)
+* `ARRAY OF CHAR` values are always terminated by ASCII NUL (follows PIM4)
+* `DIV` and `MOD` are based on floored integer division (follows PIM4)
+* unary minus may not precede multi-term expression unless enclosed in parentheses
+
+#### Mode Dependent Features ####
 
 The following features are dependent on the dialect mode:
 * variant records and the `SIZE()` function (classic mode only)
 * indeterminate and extensible records (extended mode only)
 
-The following features are optional:
+The following mode dependent features are optional:
 * lowline `_` in identifiers (classic mode only)
-* `0x` prefix literals (extended mode only)
-
-The following features have been added:
-* escaped tab and newline in string literals
-* pervasive types `SYSTEM.BYTE` and `LONGCARD`
+* `0x` prefixed radix-16 literals(extended mode only)
 
 
-### Changes ###
-* cardinal types are **not** subrange types of integer types (same as in PIM3)
-* `ARRAY OF CHAR` values are always terminated by ASCII NUL (same as in PIM4)
-* global variables are always read-only when imported (recommended by PIM)
 * functions `MIN()` and `MAX()` have been renamed to `TMIN()` and `TMAX()`
 * function `TSIZE()` is pervasive and function `SIZE() has moved to module `SYSTEM`
-* `FOR` loop control variables may not be read outside of the body of the `FOR` loop
 
 #### Octal Literals ####
 In place of octal character code literals, the built-in `CHR` function should be used.
@@ -108,15 +122,16 @@ The export statement has been removed.
 
 #### Changes in Built-in Functions and Procedures
 
-PIM3/4                      | Ext                                  | Change
-----------------------------|--------------------------------------|-------------
-pervasive function `CAP`    | library function `Char.toUpper()`    | replaced
-pervasive function `FLOAT`  | pervasive function `VAL`             | obsoleted
-pervasive function `MAX`    | pervasive function `TMAX`            | renamed
-pervasive function `MIN`    | pervasive function `TMIN`            | renamed
-pervasive function `TRUNC`  | library function `RealMath.trunc()`  | replaced
-pervasive function `SIZE`   | -                                    | removed
-function `SYSTEM.TSIZE`     | pervasive function `TSIZE`           | moved
+| PIM2 / PIM3 / PIM4          | MOTTO                                | Change
+|:--------------------------- |:------------------------------------ |:-----------
+| pervasive function `CAP`    | library function `Char.toUpper()`    | replaced
+| pervasive function `FLOAT`  | pervasive function `VAL()`           | obsoleted
+| pervasive function `LFLOAT` | pervasive function `VAL()`           | obsoleted
+| pervasive function `MAX`    | pervasive function `TMAX()`          | renamed
+| pervasive function `MIN`    | pervasive function `TMIN()`          | renamed
+| pervasive function `TRUNC`  | library function `RealMath.trunc()`  | replaced
+| pervasive function `SIZE`   | function `SYSTEM.SIZE()`             | moved
+| function `SYSTEM.TSIZE`     | pervasive function `TSIZE()`         | moved
 
 The return type of pervasive function `TSIZE` is `LONGCARD`, its result is given in octets
 
