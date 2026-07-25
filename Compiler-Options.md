@@ -38,24 +38,38 @@ all diagnostics are off
     --ast, --xlat, --obj, --preserve-comments
 
 ## Dialect Options ###
-    --classic (variant record support)
-    --extended (indeterminate and extensible record support)
+    --legacy (variant record support)
+    --modern (indeterminate and extensible record support)
 
 ### Default ###
-    --classic
+    --legacy
 
 ## Capability Options ##
 
-### Available in Classic Mode ###
+### Suffix Literals ###
+  --suffix-literals, --no-suffix-literals
+
+#### Defaults ####
+in legacy mode, the default is `--suffix-literals`
+in modern mode, the default is `--no-suffix-literals`
+
+### Prefix Literals ###
+  --prefix-literals, --no-prefix-literals
+
+#### Defaults ####
+in legacy mode, the default is `--no-prefix-literals`
+in modern mode, the default is `--prefix-literals`
+
+### WORD Size ###
+  --wordsize-16bit, --wordsize-32bit
+
+#### Default
+  --wordsize-32bit
+
+### Lowline Identifiers ###
     --lowline-identifiers, --no-lowline-identifiers
 
 #### Default ####
     --no-lowline-identifiers
-
-### Available in Extended Mode ###
-    --suffix-literals, --no-suffix-literals
-
-#### Default
-    --suffix-literals
 
 +++
