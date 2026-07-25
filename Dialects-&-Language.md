@@ -125,15 +125,17 @@ The `EXPORT` statement has been removed.
 
 ### Pervasive Functions and Procedures
 
-| PIM2 / PIM3 / PIM4          | MOTTO                                | Change
-|:--------------------------- |:------------------------------------ |:-----------
-| pervasive function `FLOAT`  | pervasive function `VAL()`           | obsoleted
-| pervasive function `LFLOAT` | pervasive function `VAL()`           | obsoleted
-| pervasive function `MAX`    | pervasive function `TMAX()`          | renamed
-| pervasive function `MIN`    | pervasive function `TMIN()`          | renamed
-| pervasive function `TRUNC`  | library function `RealMath.trunc()`  | replaced
-| pervasive function `SIZE`   | function `SYSTEM.SIZE()`             | moved
-| function `SYSTEM.TSIZE`     | pervasive function `TSIZE()`         | moved
+| PIM2 / PIM3 / PIM4            | MOTTO                                | Change
+|:----------------------------- |:------------------------------------ |:-----------
+| pervasive function `CARD()`   | pervasive function `VAL()`           | obsoleted
+| pervasive function `INT()`    | pervasive function `VAL()`           | obsoleted
+| pervasive function `FLOAT()`  | pervasive function `VAL()`           | obsoleted
+| pervasive function `LFLOAT()` | pervasive function `VAL()`           | obsoleted
+| pervasive function `MAX()`    | pervasive function `TMAX()`          | renamed
+| pervasive function `MIN()`    | pervasive function `TMIN()`          | renamed
+| pervasive function `TRUNC()`  | library function `RealMath.trunc()`  | replaced
+| pervasive function `SIZE()`   | function `SYSTEM.SIZE()`             | moved
+| function `SYSTEM.TSIZE()`     | pervasive function `TSIZE()`         | moved
 
 The return type of functions `SYSTEM.SIZE` and `TSIZE` is `LONGCARD`, results are expressed in octets.
 
