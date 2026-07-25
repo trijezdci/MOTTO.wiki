@@ -58,6 +58,8 @@ The following features are **modified**:
 * semantics of `FOR` loop control variables
 * `MIN()`, `MAX()`, `SIZE()` and `TSIZE()` functions
 * global variables are always read-only when imported (recommended by PIM)
+* functions `MIN()` and `MAX()` have been renamed to `TMIN()` and `TMAX()`
+* function `TSIZE()` is pervasive and function `SIZE()` has moved to module `SYSTEM`
 
 #### Added Features ####
 
@@ -83,9 +85,6 @@ The following mode dependent features are optional:
 * lowline `_` in identifiers (classic mode only)
 * `0x` prefixed radix-16 literals(extended mode only)
 
-
-* functions `MIN()` and `MAX()` have been renamed to `TMIN()` and `TMAX()`
-* function `TSIZE()` is pervasive and function `SIZE() has moved to module `SYSTEM`
 
 #### Octal Literals ####
 In place of octal character code literals, the built-in `CHR` function should be used.
@@ -113,13 +112,6 @@ Module priority syntax has been removed.
 #### Export Lists ####
 The export statement has been removed.
 
-
-
-
-
-
-
-
 #### Changes in Built-in Functions and Procedures
 
 | PIM2 / PIM3 / PIM4          | MOTTO                                | Change
@@ -134,7 +126,6 @@ The export statement has been removed.
 | function `SYSTEM.TSIZE`     | pervasive function `TSIZE()`         | moved
 
 The return type of pervasive function `TSIZE` is `LONGCARD`, its result is given in octets
-
 
 #### Lowline Character in Identifiers ####
 The extended dialect supports the use of non-leading, non-trailing and non-consecutive lowline `_` in identifiers.
