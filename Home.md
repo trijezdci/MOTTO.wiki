@@ -51,6 +51,8 @@ See [Compiler Options](https://github.com/trijezdci/MOTTO/wiki/Compiler-Options)
 
 ## Grammar ##
 
+_The grammar and syntax diagrams still need to be revised._
+
 The grammar of the compiler is in the project repository
 
 https://github.com/trijezdci/m2c/blob/master/m2c-grammar.gll
