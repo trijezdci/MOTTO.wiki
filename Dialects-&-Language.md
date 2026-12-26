@@ -59,8 +59,9 @@ The following features have been **modified**:
 
 The following features have been **added**:
 * `0x` prefixed radix-16 literals
-* type `SYSTEM.BYTE` and function `SYSTEM.CAST`
 * pervasive types `CARDINAL16`/`32`/`64`, `INTEGER16`/`32`/`64`, `LONGCARD`
+* constant `BytesPerWord` and 8-bit unsigned type `BYTE` in module `SYSTEM`
+* functions `BWAND`, `BWOR`, `BWNOT`, `SHL`, `SHR` and `ASHR` in module `SYSTEM`
 
 ### Unified Features ###
 
@@ -77,7 +78,7 @@ The following feature is optional:
 
 To enable lowline use ...
 
-    motto --lowline-identifiers
+    motto --lowline-identifiers sourcefile
 
 
 ## Language In Detail ##
@@ -132,7 +133,7 @@ CONST int = 0xFF00; (* whole number *)
 Module `SYSTEM` provides constant `BytesPerWord` with the number of bytes in a `WORD` given in octets.
 
 ```modula-2
-CONST BytePerWord = <<target dependent value>> ;
+CONST BytesPerWord = <<target dependent value>> ;
 ```
 
 Module `SYSTEM` provides type `SYSTEM.BYTE`.
@@ -162,7 +163,7 @@ where operand type `T` may be any of `CHAR`, `WORD`, `CARDINAL`, `INTEGER`, `LON
 
 ### Foreign Function Interface Pragmas ###
 
-M2C supports foreign function interface pragmas `FFI` to declare a Modula-2 definition module as an interface for a foreign implementation module written in C and `FFIDENT` to map a Modula-2 identifier to a C library provided identifier.
+MOTTO supports foreign function interface pragmas `FFI` to declare a Modula-2 definition module as an interface for a foreign implementation module written in C and `FFIDENT` to map a Modula-2 identifier to a C library provided identifier.
 ```modula-2
 (* Modula-2 interface for C library jurassic_flintstones *)
 DEFINITION MODULE Flintstones <*FFI="C"*>
