@@ -31,7 +31,7 @@ To select direct mode use ...
     motto sourcefile
 
 
-## Language Overview ##
+# Language Overview #
 
 
 ### Removed Features ###
@@ -42,6 +42,7 @@ The following features have been **removed**:
 * no module priority
 * no export lists
 * no local modules
+* no WITH statements
 * no long form array type definitions
 * no `TRUNC()` and `FLOAT()` functions
 
@@ -69,22 +70,14 @@ Features that were ambiguous or different between PIM editions have been **unifi
 * `DIV` and `MOD` are based on floored integer division (follows PIM4)
 * unary minus may not precede multi-term expression unless enclosed in parentheses
 
-### Mode Dependent Features ###
-
-The following features are dependent on the dialect mode:
-* variant records and the `SIZE()` function (legacy mode only)
-* indeterminate and extensible records (modern mode only)
-
-### Mode Dependent Defaults ####
-
-The defaults for radix-16 literals depend on the dialect mode:
-* `H` suffixed radix-16 literals are the default in legacy mode
-* `0x` prefixed radix-16 literals are the default in modern mode
-
 ### Optional Feature ###
 
 The following feature is optional:
 * lowline `_` in identifiers (use with care)
+
+To enable lowline use ...
+
+    motto --lowline-identifiers
 
 
 ## Language In Detail ##
@@ -122,13 +115,9 @@ The `EXPORT` statement has been removed.
 | PIM2 / PIM3 / PIM4            | MOTTO                                | Change
 |:----------------------------- |:------------------------------------ |:-----------
 | pervasive function `FLOAT()`  | pervasive function `VAL()`           | obsoleted
-| pervasive function `MAX()`    | pervasive function `TMAX()`          | renamed
-| pervasive function `MIN()`    | pervasive function `TMIN()`          | renamed
-| pervasive function `TRUNC()`  | library function `RealMath.trunc()`  | replaced
-| pervasive function `SIZE()`   | function `SYSTEM.SIZE()`             | moved
-| function `SYSTEM.TSIZE()`     | pervasive function `TSIZE()`         | moved
+| pervasive function `TRUNC()`  | pervasive function `VAL()`           | obsoleted
 
-The return type of functions `SYSTEM.SIZE` and `TSIZE` is `LONGCARD`, results are expressed in octets.
+The return type of functions `SIZE` and `SYSTEM.TSIZE` is `LONGCARD`, results are expressed in octets.
 
 
 ### Prefix Literals ###
@@ -137,84 +126,6 @@ MOTTO supports C-style `0x` prefixed radix-16 literals.
 ```modula-2
 CONST int = 0xFF00; (* whole number *)
 ```
-In legacy mode, this feature is disabled by default. It may be enabled with compiler option `--prefix-literals`.
-
-
-### Escaped Tab and Newline ###
-
-String literals may contain backslash-escaped tab and newline characters. Backslash must always be escaped.
-```modula-2
-CONST Backslash = "\\";
-CONST header = "Foo\tBar\tBaz";
-CONST newLine = "This is the end of the line\n";
-```
-
-### Extensible Record Types ###
-
-In place of variant record types, the modern dialect mode provides Oberon-style extensible record types.
-```modula-2
-TYPE Base = RECORD ( NIL )
-  (* compiler inserts hidden type tag *)
-  foo : Foo
-END;
-```
-In the above example, `NIL` is specified as the base type of the new record type. This tells the compiler that this type is intended as a base type to be extended in other declarations. As a result, the compiler inserts a hidden type tag field into its field list. By contrast, a record type declaration without a base type parameter will not receive a hidden type tag field and will not be extensible.
-
-```modula-2
-TYPE ExtBar = RECORD ( Base )
-  (* inherits foo from Base *)
-  bar : Bar
-END;
-
-TYPE ExtBaz = RECORD ( ExtBar )
-  (* inherits foo and bar from ExtBar *)
-  baz : Baz
-END;
-```
-In the above example, type `ExtBar` is declared to be an extension of type `Base` and type `ExtBaz` is declared to be an extension of type `ExtBar`. An extension type inherits all the fields from its base type, including the hidden type tag field.
-```modula-2
-PROCEDURE bam ( x : Base );
-BEGIN
-  CASE x OF (* type: *)
-  | ExtBar : x.bar := BarValue
-  | ExtBaz : x.bar := BarValue; x.baz := BazValue
-  END
-END bam;
-```
-In the above example, the `CASE` statement is used to test the actual type of a record of an extensible type. The hidden type tag field of the record is used to determine its actual type at runtime. Only those fields that are present in the actual type are accessible. Addressing such fields outside of the appropriate case branch in a `CASE` statement raises a compile time error. This facility obsoletes Oberon type guard syntax.
-
-
-### Indeterminate Record Types ###
-
-The extended dialect supports a type safe and bounds checked variant of C99-style variable length array members.
-```modula-2
-TYPE Buffer = POINTER TO RECORD
-  (* field declarations may appear here *)
-+ buffer (* indeterminate field *) : ARRAY size (* hidden field of type LONGCARD *) OF SomeType
-END;
-```
-The example above is equivalent to the following C99 declaration:
-```c
-struct buffer_t {
-  unsigned size;
-  sometype_t buffer[];
-}
-```
-However, in C the compiler does not associate the size field with the buffer array and consequently the array is not bounds checked. It is the responsibility of the C programmer to insert any such checks manually.
-
-By contrast, M2C automatically inserts code to calculate the size for the buffer at allocation, write the value into the hidden `size` field. The buffer array is then automatically bounds checked against the value stored in the `size` field. Built-in function `COUNT()` may be used to obtain the value of the size field.
-```modula-2
-VAR b : Buffer;
-
-NEW(b, 100); (* allocate buffer of size 100 *)
-
-FOR i := 0 TO COUNT(b) - 1 DO
-  b^.buffer[i] := someValue
-END;
-
-b^.size := 0; (* compile time error: no such field 'size' *)
-```
-
 
 ### Module SYSTEM ###
 
@@ -247,11 +158,6 @@ PROCEDURE BWOR ( leftVal, rightVal : T ) : T;
 PROCEDURE BWXOR ( leftVal, rightVal : T ) : T;
 ```
 where operand type `T` may be any of `CHAR`, `WORD`, `CARDINAL`, `INTEGER`, `LONGINT`, `LONGCARD`. Operand types must match.
-
-Module `SYSTEM` provides function `SIZE` which is exclusive for use with variant records:
-```modula-2
-PROCEDURE SIZE ( variable : VariantRecordType ) : LONGCARD;
-```
 
 
 ### Foreign Function Interface Pragmas ###
